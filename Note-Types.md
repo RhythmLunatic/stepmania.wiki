@@ -6,6 +6,8 @@ Advanced note syntax: `{note type|attribute|fake flag|unused flag}`.
 
 Some older SF2 songs have `{1e0}` but what it is is a mystery... For now, anyway.
 
+**SM-RIO does not support P1/P2/P3/P4 note types. Your charts must be converted to Routine style to work.**
+
 | Note Types | Key Symbol | Comments |
 | ---------- | ---------- | -------- |
 | P1 Tap Note | X | |
