@@ -74,10 +74,10 @@ Basic class that every other actor takes from.
 Basic class that holds other actors.
 
 ## UpdateRate
-Amount to multiply the delta time by when updating.
+Amount to multiply the delta time by when updating. (TODO: what does this mean?)
 
 ## FOV
-The angular width of the field of view used to render children.
+The angular width of the field of view used to render children. Affects z angle.
 
 ## VanishX & VanishY
 The position of the vanishing point used for the FOV rendering.
@@ -98,16 +98,36 @@ DiffuseColor= "0,0,.25",
 SpecularColor= ".25,0,0",
 ```
 # ActorFrameTexture
-Refer to Docs/Themerdocs/Examples/Example_Actors/ActorFrameTexture.lua for more information.
+Refer to [Docs/Themerdocs/Examples/Example_Actors/ActorFrameTexture.lua](https://github.com/RhythmLunatic/stepmania/blob/starworlds/Docs/Themerdocs/Examples/Example_Actors/ActorFrameTexture.lua) for more information.
 
 # ActorMultiTexture
 
 # ActorMultiVertex
-Special actor with multiple vertices.
+Special actor with multiple vertices. Refer to [Docs/Themerdocs/ScreenAMVTest overlay.lua](https://github.com/RhythmLunatic/stepmania/blob/starworlds/Docs/Themerdocs/ScreenAMVTest%20overlay.lua) for more information. 
 # ActorProxy
+A special actor that renders exactly like the actor you're cloning.
+
+DOES NOT support diffusing, it is rendered as is. You can zoom it or move it, though.
+
+Example:
+```lua
+Def.ActorFrame{
+    Def.Sprite {
+        Name="Background";
+        Texture=THEME:GetPathG("Videos","Background");
+    };
+    Def.ActorProxy {
+        Name="Banner2";
+        OnCommand=function(self)
+            self:SetTarget(self:GetParent():GetChild("Background"));
+        end;
+    };
+}
+```
+
 # ActorScroller
 Actor with children that allows you to scroll between them.
-
+Refer to [Docs/Themerdocs/Examples/Example_Actors/ActorScroller.lua](https://github.com/RhythmLunatic/stepmania/blob/starworlds/Docs/Themerdocs/Examples/Example_Actors/ActorScroller.lua) for more information.
 ## NumItemsToDraw
 Number of items to draw. Default is 7 if this parameter is omitted.
 ## SecondsPerItem
@@ -308,3 +328,4 @@ Executed when your animation is finished (If this is an animated sprite)
 # StepsDisplayList
 # TextBanner
 # WorkoutGraph
+Workout mode is removed from SM-RIO, so it doesn't matter.
