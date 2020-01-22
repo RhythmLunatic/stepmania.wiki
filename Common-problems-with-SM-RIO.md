@@ -1,0 +1,2 @@
+# My theme is crashing in SM-RIO but it works in 5.1/5.0.12/etc
+Your theme uses metrics and it is missing metrics for P3/P4. Since SM-RIO is 4 players, those are needed because metrics are loaded for all players instead of only loading when the player is joined.
