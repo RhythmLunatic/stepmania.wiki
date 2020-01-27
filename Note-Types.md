@@ -11,9 +11,9 @@ Advanced note syntax: `{note type|attribute|fake flag|unused flag}`.
 | Note Attributes | Key symbol | Comments |
 | --------------- | ---------- | -------- |
 | Normal | n | This note does not have an attribute. |
-| Vanish | v | see above |
-| Sudden | s | see above |
-| Hidden | h | see above |
+| Vanish | v | Like the Hidden modifier, this note disappears halfway through. |
+| Sudden | s | Like the Sudden modifier, this note appears halfway through. |
+| Hidden | h | Like the Stealth modifier, this note does not appear. |
 
 fake flag: if 1, this note is a fake note. If 0, this note is judged normally.
 
