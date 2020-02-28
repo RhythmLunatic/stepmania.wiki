@@ -14,6 +14,11 @@ You might be returning a table instead of an Actor.
 ## SCREENMAN:SystemMessage() does not work
 BGAnimations/ScreenSystemLayer overlay has been overwritten and is missing the messagecommand required to show messages.
 
+## Errors do not appear onscreen
+- Hold F3, press F6, press 8
+- If "Toggle Show Errors" is already enabled, check if BGAnimations/ScreenSystemLayer error.lua has not been stubbed
+- Check if Scripts/02 ActorDef.lua has not been tampered with or that the custom version you've written actually works
+
 ## Actor not appearing in ActorFrame
 If you've manually inserted it into the ActorFrame at a specific index, remember that lua is 1-indexed and actors at an index of 0 and below will not be compiled.
 
