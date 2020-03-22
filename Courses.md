@@ -73,12 +73,12 @@ mutually exclusive: you can either have one, the other, or none: both
 is not possible. This is meant to be used for Survival courses. Ex. `#GAINSECONDS:60.5;`
 
 ## #SONG
-#SONG can take quite a variety of parameters, of which may be useful to you
-for testing or other purposes.
-`*` is a wildcard item, meaning that StepMania will always pick a random song
-for this part of the course.
-You can also replace with `BEST*`, `WORST*`, `GRADEBEST*`, or `GRADEWORST*`, where `*` 
-is a number to retrieve the first of each category above.
+#SONG can take quite a variety of parameters, of which may be useful to you for testing or other purposes.
+
+### Picking the Song
+`*` is a wildcard item, meaning that StepMania will always pick a random song for this part of the course.
+
+You can also replace with `BEST*`, `WORST*`, `GRADEBEST*`, or `GRADEWORST*`, where `*` is a number to retrieve the first of each category above.
 
 Ex. `#SONG:*:Medium:2x;` or `#SONG:BEST1:Medium:2x;`
 
@@ -90,6 +90,15 @@ If the above is not applicable, StepMania will search for the song title as best
 `#SONG:Xepher:Medium:2x;` Will simply search the title of the song.
 
 `#SONG:DDR Supernova/Xepher:Medium:2x;` Will search for the exact directory.
+
+### Picking the difficulty/steps
+The difficulty parameter is after the song parameter.
+
+Valid difficulties: Beginner, Easy, Medium, Hard, Challenge, Edit. (VERY old difficulty names are also accepted, but you shouldn't use them anyways)
+
+You may also use a number instead of a difficulty, which will be used to pick steps by meter. Note that StepMania will still automatically generate easier course difficulties even if you pick steps by meter. (SM-RIO exclusive feature, don't try it on normal SM)
+
+### Additional effects
 
 #SONG can also apply different effects on each entry in the course by adding special modifiers to the modifiers segment:
 
