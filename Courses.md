@@ -96,7 +96,8 @@ The difficulty parameter is after the song parameter.
 
 Valid difficulties: Beginner, Easy, Medium, Hard, Challenge, Edit. (VERY old difficulty names are also accepted, but you shouldn't use them anyways)
 
-You may also use a number instead of a difficulty, which will be used to pick steps by meter. Note that StepMania will still automatically generate easier course difficulties even if you pick steps by meter. (SM-RIO exclusive feature, don't try it on normal SM)
+You may also use a number instead of a difficulty, which will be used to pick steps by meter. (SM-RIO exclusive feature, don't try it on normal SM) 
+* Note that StepMania will still automatically generate easier course difficulties even if you pick steps by meter. Use `nodifficult` if you do not want it to generate more than one, as explained right below.
 
 ### Additional effects
 
