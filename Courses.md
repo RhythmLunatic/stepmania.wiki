@@ -59,6 +59,9 @@ A background for your course. Currently only available in SM5 and sm-ssc. Ex. `#
 Denote which styles may be played on this course. This is useful for cloning courses for doubles and single styles.
 Ex. `#STYLE:SINGLE,VERSUS;`
 
+* The trail parser is complete garbage and still generates junk trails despite the style being defined. This does not affect the built in music wheel.
+* Usually the correct style trail will be the second generated trail. SM-RIO supports `GetTrails(StepsType type)` so you should use that instead of `GetAllTrails()`, ex. `GetTrails("StepsType_Pump_Double")[1]`
+
 ## #METER
 A custom-set meter for that course difficulty. You may set the difficulty
 for Beginner, Easy, Medium, Hard, Challenge and Edit difficulties.
