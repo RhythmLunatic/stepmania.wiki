@@ -99,7 +99,7 @@ The difficulty parameter is after the song parameter.
 
 Valid difficulties: Beginner, Easy, Medium, Hard, Challenge, Edit. (VERY old difficulty names are also accepted, but you shouldn't use them anyways)
 
-You may also use a number instead of a difficulty, which will be used to pick steps by meter. (SM-RIO exclusive feature, don't try it on normal SM) 
+You may also use a number criteria instead of a difficulty, which will be used to pick steps by meter. For example, you can use `3..6` to pick steps between level 3 and 6 or just `6` to pick steps of level 6.
 * Note that StepMania will still automatically generate easier course difficulties even if you pick steps by meter. Use `nodifficult` if you do not want it to generate more than one, as explained right below.
 
 ### Additional effects
@@ -113,6 +113,10 @@ barring the player from making it easier or harder ( Gauntlets & Survivals
 do not allow you to change difficulties ).
 
 Finally, `award*`, where `*` is a number, allows you to control how many lives the player gains from successfully completing a course in Oni mode.
+
+You can also apply modifiers in this string, but noteskin picking is currently nonfunctional.
+
+Ex. `#SONG:StepMania 5\Springtime:21:nodifficult,c999;`
 
 ## #MODS
 To add [Modifiers](https://github.com/stepmania/stepmania/wiki/List-of-Song-Modifiers), place a #MODS tag below the #SONG tag with your modifiers. If instead you would like the mods to apply to all songs, put the #MODS tag above the first #SONG tag (not 100% sure on this one).
