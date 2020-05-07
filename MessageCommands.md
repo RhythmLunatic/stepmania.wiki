@@ -4,6 +4,8 @@ Non MessageCommands are located at https://github.com/stepmania/stepmania/wiki/A
 
 Note: This list is incomplete. All commands are suffixed with MessageCommand when used in an actor, this is omitted for readability.
 
+When a MessageCommand is named PX it means the name is for P1 and P2, such as CurrentTrailP1Changed and CurrentTrailP2Changed. Refer to [this section](https://github.com/RhythmLunatic/stepmania/wiki/Common-theming-issues,-mistakes,-tips,-and-troubleshooting#putting-both-p1-and-p2-messagecommands-when-not-needed) in the common theming tips on how to code your theme in a 'smart' way for these.
+
 # Universal MessageCommands
 Many more global commands can be found by looking at [MessageManager.cpp](https://github.com/stepmania/stepmania/blob/5_1-new/src/MessageManager.cpp) in the source.
 
@@ -42,7 +44,8 @@ Since changing the game restarts the theme, this messagecommand is useless.
 
 Executed when the state of a memory card changes. (Refer to the MemoryCardState Enum for more info)
 
-### CardRemovedP1 & CardRemovedP2
+### CardRemovedPX
+Self explanatory.
 
 ## GameSoundManager
 (This is mostly global, but it's only really usable during gameplay or if you've configured your theme's audio to align to the beat)
@@ -222,9 +225,18 @@ Activated whenever a player's life changes.
 | Parameters | Description |
 | ---------- | ----------- |
 | Player | Either PLAYER_1 or PLAYER_2 |
-| LifeMeter | Amount of life in a decimal from 0 to 1 |
+| LifeMeter | An instance of the LifeMeter class. use LifeMeter:GetLife() to get life in a range from 0 to 1. |
 
 If the lifebar is type is battery it will also have LivesLeft and LostLife.
+
+### LifeMeterChangedPX
+The same thing as above but with different parameters. Why do both exist? Who knows!!
+| Parameters | Description |
+| ---------- | ----------- |
+| Life | The current life amount in a range from 0 to 1. |
+| StepsSecond | The time in the song that this change occured? |
+
+
 ### HealthStateChanged
 
 Activated whenever a player's health state changes...
