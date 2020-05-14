@@ -232,7 +232,7 @@ end;
 
 # Various tips
 ## Jumping to a song from anywhere
-Normally this is done if you have a custom wheel. In this example JumpToCredits() is called from the operator menu, however you can also call it from the title screen or anywhere else.
+In this example JumpToCredits() is called from the operator menu, however you can also call it from the title screen or anywhere else.
 
 Note: This example does NOT ensure P1 or P2 is joined, you must check and join the player yourself. However I haven't had any problems with not checking so far.
 
