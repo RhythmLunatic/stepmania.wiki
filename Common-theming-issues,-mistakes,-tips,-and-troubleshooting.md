@@ -273,3 +273,23 @@ function JumpToCredits()
 end;
 
 ```
+
+## Picking a random song
+In ScreenSongInformation...
+```lua
+local song = GAMESTATE:GetCurrentSong();
+if song:GetTranslitMainTitle() == "Tohoku EVOLVED" then
+    local choices = {
+        "Tohoku EVOLVED",
+        "Tohoku EVOLVED (TYPE2)",
+        "Tohoku EVOLVED (TYPE3)",
+        "Tohoku EVOLVED (TYPE4)"
+    }
+    local randSong = SONGMAN:FindSong(choices[math.random(#choices)])
+    GAMESTATE:SetCurrentSong(randSong);
+    for pn in ivalues(GAMESTATE:GetEnabledPlayers()) do
+        local d = GAMESTATE:GetPreferredDifficulty(pn)
+        GAMESTATE:SetCurrentSteps(pn,randSong:GetOneSteps('StepsType_Dance_Single',d))
+    end;
+end;
+```
