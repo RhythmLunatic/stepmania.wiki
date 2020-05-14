@@ -253,11 +253,14 @@ function JumpToCredits()
         GAMESTATE:SetCurrentSong(song);
         GAMESTATE:SetCurrentPlayMode("PlayMode_Regular");
         GAMESTATE:SetCurrentStyle("Single");
+        --dance themers, make sure you get the StepsType for your game.
         local steps = song:GetOneSteps('StepsType_Pump_Single', 0);
-        GAMESTATE:SetCurrentSteps('PlayerNumber_P1',steps);
+        GAMESTATE:SetCurrentSteps(PLAYER_1,steps);
+        --This is optional of course, but if you're doing a tutorial stage you'd want fail to be off anyways.
         GAMESTATE:ApplyGameCommand('mod,failoff',PLAYER_1);
         local can, reason = GAMESTATE:CanSafelyEnterGameplay()
         if can then
+            --ScreenGameplayBlank in this example is a screen that's derived from ScreenGameplay. You'd do this so after the tutorial you can return to something else, like the title screen again or the music select.
             return "ScreenGameplayBlank";
         else
             SCREENMAN:SystemMessage("Can't play credits! "..reason);
