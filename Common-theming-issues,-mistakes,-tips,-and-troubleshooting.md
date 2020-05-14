@@ -229,3 +229,44 @@ for diff in ivalues(Difficulty) do
   };
 end;
 ```
+
+# Various tips
+## Jumping to a song from anywhere
+Normally this is done if you have a custom wheel. In this example JumpToCredits() is called from the operator menu, however you can also call it from the title screen or anywhere else.
+
+Note: This example does NOT ensure P1 or P2 is joined, you must check and join the player yourself. However I haven't had any problems with not checking so far.
+
+To jump to the next screen if you're stuck using gamecommands, define a screen that falls back on ScreenToMenuElements then set that as your option for the screen. In this example LineStaffCredits jumps to the screen "JumpToCredits" and the screen runs the command JumpToCredits().
+```ini
+LineStaffCredits="gamecommand;screen,JumpToCredits;name,RIO STAFF"
+
+[JumpToCredits]
+Fallback="ScreenWithMenuElements"
+ScreenOnCommand=%function(self) SCREENMAN:GetTopScreen():StartTransitioningScreen("SM_GoToNextScreen"); end
+NextScreen=JumpToCredits()
+```
+
+```lua
+function JumpToCredits()
+    local song = SONGMAN:FindSong("SONG NAME HERE")
+    if song then
+        GAMESTATE:SetCurrentSong(song);
+        GAMESTATE:SetCurrentPlayMode("PlayMode_Regular");
+        GAMESTATE:SetCurrentStyle("Single");
+        local steps = song:GetOneSteps('StepsType_Pump_Single', 0);
+        GAMESTATE:SetCurrentSteps('PlayerNumber_P1',steps);
+        GAMESTATE:ApplyGameCommand('mod,failoff',PLAYER_1);
+        local can, reason = GAMESTATE:CanSafelyEnterGameplay()
+        if can then
+            return "ScreenGameplayBlank";
+        else
+            SCREENMAN:SystemMessage("Can't play credits! "..reason);
+        end;
+        else
+            SCREENMAN:SystemMessage("Can't play credits! song is missing.");
+        end;
+        -- If we failed, return to title screen.
+        return "ScreenTitleMenu";
+end;
+
+```
