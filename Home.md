@@ -7,4 +7,6 @@ All articles in this wiki are CC BY-SA 3.0, if you edit something then you are a
 
 ## Fancy mission effects
 
+## Themer help
+
 ## Lua
