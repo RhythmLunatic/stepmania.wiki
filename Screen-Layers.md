@@ -12,6 +12,8 @@ No special effect.
 # Overlay
 This layer is the only screen that can receive custom input handlers (AddInputCallback). Note that that does not include CodeMessageCommand, CodeMessageCommand works on any layer.
 
+Tweening on this layer will lock input until the tween is completed.
+
 # In
 OnCommand for this layer is activated when you enter this screen.
 
