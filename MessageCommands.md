@@ -28,8 +28,6 @@ Broadcast when the screen changes, of course. Useful if you use SCREENMAN:AddNew
 
 ### PlayerUnjoined
 
-### MenuSelectionChanged
-
 ### CoinsChanged
 
 ### PlayModeChanged
@@ -55,6 +53,26 @@ Self explanatory.
 | Parameters | Description | Return Type |
 | ---------- | ----------- | ----------- |
 | Beat | The current beat. | float? Maybe int? |
+
+## ActorScroller related
+
+These commands are fired when using a screen derived from ScreenSelectMaster, ex. ScreenSelectPlayMode, ScreenSelectStyle, ScreenTitleMenu, etc
+
+### MenuSelectionChanged
+Take a wild guess.
+
+The new selection is not given as a parameter, but to obtain the new selection you can do `SCREENMAN:GetTopScreen():GetSelectionIndex(GAMESTATE:GetMasterPlayerNumber())`.
+
+### MenuLeftPX, MenuRightPX, MenuUpPX, MenuDownPX
+If the player pressed one of these buttons on a scroller.
+
+### PreSwitchPage
+
+| Parameters | Description | Return Type |
+| ---------- | ----------- | ----------- |
+| OldPageIndex | The previous page in the scroller. | int |
+| NewPageIndex | The new page in the scroller. | int | 
+
 
 # Screen Specific
 
