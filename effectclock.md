@@ -1,3 +1,4 @@
+Clocks are in Actor.cpp.
 | enum | string | what it does |
 | ---- | ------ | ------------ |
 | CLOCK_TIMER | timer | ??? |
