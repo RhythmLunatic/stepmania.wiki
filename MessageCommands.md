@@ -329,7 +329,7 @@ Activated whenever a combo changes.
 If the player hit an empty space?
 
 ### Step
-When the player steps on a note. duh.
+When the player steps on a pad button at any time during the song, including when there's no notes.
 
 | Parameters | Description |
 | ---------- | ----------- |
