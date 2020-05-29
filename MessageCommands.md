@@ -110,6 +110,9 @@ Self explanatory.
 
 Triggered when the player selects a different song in the songwheel by tapping left or right.
 
+### PreviousGroup or NextGroup
+Triggered when the player switches groups using the metrics "PreviousGroupButton" and "NextGroupButton" (with the prerequisite that "ChangeGroupsWithGameButtons" is enabled)
+
 ### ChangeSteps
 
 Also probably works in ScreenSelectCourse. Triggered when steps are changed. Need to check player & direction using ChangeStepsMessageCommand=function(self, params) then params.Player and params.Direction.
@@ -146,7 +149,20 @@ Replace 'X' with either 1 or 2 (for the player number). Triggered when the Trail
 
 ### StartRoulette, RouletteStopped, StartRandom
 
+## SelectMenu
+(I have no idea what this is, but it's part of ScreenSelectMusic)
+
+### SelectMenuInput
+
+| Parameters | Description |
+| ---------- | ----------- |
+| Player | Either PLAYER_1 or PLAYER_2 |
+| Button | The button that was pressed. |
+
 ## OptionsList
+
+
+
 ### OptionsListOpened / OptionsListClosed
 Triggered when a player opens/closes the OptionsList.
 
