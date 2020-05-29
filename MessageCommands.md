@@ -325,6 +325,21 @@ Activated whenever a combo changes.
 | PlayerState | An instance of PlayerState. This may not always be present. |
 | PlayerStageStats | An instance of PlayerStageStats. This may not always be present. |
 
+### ScoreNone
+If the player hit an empty space?
+
+### Step
+When the player steps on a note. duh.
+
+| Parameters | Description |
+| ---------- | ----------- |
+| PlayerNumber | Either PLAYER_1 or PLAYER_2 |
+| MultiPlayer | A variable of the MultiPlayer enum type. |
+| Column | The column that was stepped. |
+
+### StepPX
+Broadcast at the same time as Step but without the parameters. Kept for backwards compatibility only. Don't use this.
+
 ### ToastyAchieved
 
 | Parameters | Description |
