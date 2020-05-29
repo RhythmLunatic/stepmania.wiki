@@ -141,6 +141,11 @@ Self explanatory.
 ### CurrentTrailPXChanged
 
 Replace 'X' with either 1 or 2 (for the player number). Triggered when the Trail is changed. Might work in other screens?
+
+## MusicWheel
+
+### StartRoulette, RouletteStopped, StartRandom
+
 ## OptionsList
 ### OptionsListOpened / OptionsListClosed
 Triggered when a player opens/closes the OptionsList.
