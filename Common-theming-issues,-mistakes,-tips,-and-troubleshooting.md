@@ -11,6 +11,12 @@ You probably forgot to return the ActorFrame table in one of your files.
 ## "invalid class" or "unknown class" error when entering a screen
 You might be returning a table instead of an Actor.
 
+## BGAnimation doesn't work
+Make sure you are returning an ActorFrame.
+
+## FGAnimation doesn't work
+Along with the above, FGAnimations can only be shown while they are tweening. You must add a sleep command if you want it to continually display.
+
 ## SCREENMAN:SystemMessage() does not work
 BGAnimations/ScreenSystemLayer overlay has been overwritten and is missing the messagecommand required to show messages.
 
