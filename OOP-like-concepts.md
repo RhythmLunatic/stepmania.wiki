@@ -36,3 +36,7 @@ PLAYER_1,
 PLAYER_2
 }
 ```
+
+# Example 2: metatables
+The actual way to create classes in lua.
+Usually copying a table is enough, but...
