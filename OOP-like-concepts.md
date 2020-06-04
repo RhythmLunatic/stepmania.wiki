@@ -60,4 +60,39 @@ If you just want one static instance, `PlayerOptions = table.shallowcopy(PlayerD
 
 # Example 2: metatables
 The actual way to create classes in lua.
-Usually copying a table is enough, but...
+Usually copying a table is enough because you can assign functions to tables and use a Reset() function from the table, but if you want to do it like this anyways:
+
+(P.S. This is taken from my MB theme, you should try it)
+
+Let's declare our class 'MBAAClass':
+```lua
+local MBAAClass = {}
+MBAAClass.__index = MBAAClass
+```
+
+Now let's add an init function (or constructor, whatever you want to call it)
+
+```lua
+MBAAClass.new = function()
+	--Magic function that turns a table into a class thing
+	local self = setmetatable({}, MBAAClass)
+	self.info = {{Character="None",Difficulty=1},{Character="None",Difficulty=1}};
+	Warn("MBSTATE initialized.")
+	return self;
+end;
+```
+And a couple of functions...
+```lua
+MBAAClass.GetDifficulty = function(self, pn)
+	return self.info[PlayerNumber:Reverse()[pn]+1].Difficulty;
+end;
+MBAAClass.SetDifficulty = function(self, pn, diff)
+	self.info[PlayerNumber:Reverse()[pn]+1].Difficulty = diff;
+end;
+```
+Now let's create an instance of the class:
+```lua
+MBSTATE = MBAAClass.new();
+```
+
+More help on metatables as classes is available here: http://lua-users.org/wiki/LuaClassesWithMetatable
