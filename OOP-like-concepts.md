@@ -29,13 +29,34 @@ JudgmentGraphic = "Season 2",
 ScreenFilter = 0
 }
 ```
-We copy these tables into a another table...
+We copy these tables into a another table using this function...
+```lua
+function table.shallowcopy(orig)
+    local orig_type = type(orig)
+    local copy
+    if orig_type == 'table' then
+        copy = {}
+        for orig_key, orig_value in pairs(orig) do
+            copy[orig_key] = orig_value
+        end
+    else -- number, string, boolean, etc
+        copy = orig
+    end
+    return copy
+end
+```
+And the "class" to hold "instances" of the "struct" we created...
 ```lua
 PlayerOptions = {
-PLAYER_1,
-PLAYER_2
+PLAYER_1 = table.shallowcopy(PlayerDefaults),
+PLAYER_2 = table.shallowcopy(PlayerDefaults)
 }
 ```
+Which can then be accessed anywhere by using PlayerOptions[PLAYER_1] or PlayerOptions[PLAYER_1]["ScreenFilter"] to get the "ScreenFilter" value for the player.
+
+Make sure to reset your table or overwrite it when the player joins in with their profile, if you're using this for a player option.
+
+If you just want one static instance, `PlayerOptions = table.shallowcopy(PlayerDefaults)` works.
 
 # Example 2: metatables
 The actual way to create classes in lua.
