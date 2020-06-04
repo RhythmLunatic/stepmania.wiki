@@ -58,7 +58,7 @@ Make sure to reset your table or overwrite it when the player joins in with thei
 
 If you just want one static instance, `PlayerOptions = table.shallowcopy(PlayerDefaults)` works.
 
-# Example 2: metatables
+## Example 2: metatables
 The actual way to create classes in lua.
 Usually copying a table is enough because you can assign functions to tables and use a Reset() function from the table, but if you want to do it like this anyways:
 
