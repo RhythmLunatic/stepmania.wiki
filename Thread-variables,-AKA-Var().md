@@ -1,5 +1,16 @@
 list of variables you can pull from Var()
 
+Find more here: https://github.com/stepmania/stepmania/search?q=LuaThreadVariable&unscoped_q=LuaThreadVariable
+
+# BGAnimations
+
+## File1, File2
+
+Used for your BGAnimation, since BGAnimations accept two files as arguments.
+
+
+# ScreenSelectMaster (metrics ActorScroller)
+
 ## GameCommand
 Used to get the name of ActorScroller items in metrics.
 
@@ -21,9 +32,12 @@ return Def.ActorFrame{
     };
 }
 ```
+# Global
 
 ## LoadingScreen
 Returns the name of the current screen.
+Note that this is only set when the screen is being loaded, so it must be used in InitCommand or outside of any actors.
 
 ## PreviousScreen
 To be used in conjunction with LoadingScreen, the name of the previous screen.
+Same restrictions as above.
