@@ -9,7 +9,7 @@ Find more here: https://github.com/stepmania/stepmania/search?q=LuaThreadVariabl
 Used for your BGAnimation, since BGAnimations accept two files as arguments.
 
 
-# ScreenSelectMaster (metrics ActorScroller)
+# ScreenSelectMaster (AKA metrics ActorScroller)
 
 ## GameCommand
 Used to get the name of ActorScroller items in metrics.
