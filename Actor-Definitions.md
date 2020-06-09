@@ -143,13 +143,13 @@ end,
 Normally the scroller will only calculate the next point for the actor to scroll towards in the TransformFunction. Setting this to a value above 1 will add a point for it to tween towards before stopping at the end point.
 (In English: you can make circular strollers with it.)
 
-## GainFocusCommand
+## ~~GainFocusCommand & LoseFocusCommand~~
 
-Triggered when the ActorScroller is selected. Can be used in any child item of the ActorScroller.
+These two commands are not part of an ActorScroller. In fact, they're from ScreenSelectMaster. However, people who use ScreenSelectMaster derived ActorScrollers assume them to be part of ActorScroller anyways.
 
-## LoseFocusCommand
+If your ActorScroller is defined in metrics (aka a screen derived from `ScreenSelectMaster`) GainFocus and LoseFocus will function. HOWEVER, if your ActorScroller is defined in lua (`Def.ActorScroller{}`) they will not.
 
-Triggered when the ActorScroller is deselected. Can be used in any child item of the ActorScroller.
+Please see the ActorScroller documentation page for a workaround.
 
 # ActorSound
 # Banner
