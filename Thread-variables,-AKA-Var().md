@@ -24,3 +24,6 @@ return Def.ActorFrame{
 
 ## LoadingScreen
 Returns the name of the current screen.
+
+## PreviousScreen
+To be used in conjunction with LoadingScreen, the name of the previous screen.
