@@ -11,7 +11,7 @@ Disable icons in metrics. Then move all your icons to the overlay of your screen
 Then inside your default.lua (ex. BGAnimations/ScreenSelectStyle overlay/default.lua) do:
 ```lua
 local t = Def.ActorFrame{}
-
+--This should be declared outside of an ActorFrame, InitCommand, OnCommand, etc. Right below the 'local t' declaration is a good place to put it.
 local ChoiceNames = split(",",THEME:GetMetric(Var("LoadingScreen"),"ChoiceNames"))
 
 --Insert this for loop wherever you want it to display, if you want it to display on top of everything then put this at the end.
@@ -33,8 +33,37 @@ end;
 return t;
 ```
 
+## ScreenSelectMaster (metrics) derived scrollers can't execute lua
+
+Add an OffCommand to your screen's overlay layer:
+```lua
+t[#t+1] = Def.ActorFrame{
+  OffCommand=function(self)
+    --This assumes you already have the variable 'local ChoiceNames', if you don't then copy paste it from the above example
+    local choice = ChoiceNames[SCREENMAN:GetTopScreen():GetSelectionIndex(GAMESTATE:GetMasterPlayerNumber())+1]
+    if choice == "Easy" then --Replace Easy with the choice you defined in metrics, of course.
+      --Do something here...
+    elseif choice == "Arcade" then
+      --Do something here...
+    end
+  end
+}
+```
+
 # Creating one using metrics.ini
-This is much easier but doesn't give you full control. Simply define a new screen then set fallback as ScreenSelectMaster. For example, here is a basic scroller to get you started:
+This is much easier but doesn't give you full control.
+
+Pros:
+- Input handling already works
+- Easier and usually quicker to implement.
+- GainFocusCommand and LoseFocusCommand works for any actor in the scroller.
+
+Cons:
+- Can only have one.
+- Limited to executing gamecommands when you press start. (This can kind of be worked around, see above)
+
+
+To get started, simply define a new screen then set fallback as ScreenSelectMaster. Here is a basic scroller you can copy and paste:
 ```ini
 [ScreenSelectModeCustom]
 Fallback="ScreenSelectMaster"
@@ -152,10 +181,102 @@ There are other metrics values available but it's unlikely you'll need them unle
 Using lua instead of metrics provides some benefits (along with some drawbacks).
 
 Pros:
-- Can have as many scrollers in one screen as you want.
+- Can have as many scrollers in one screen as you want. For example you can show a popup actorscroller asking if you want to play the tutorial when they select a choice.
 - Can jump more than one value at a time.
+- Can execute lua. In fact, you can do whatever you want when start, up, down, etc is pressed since the input handler is unrelated to the ActorScroller.
 
 Cons:
 - Must implement your own input handler (Don't worry, the example tells you how)
 - Must reimplement GainFocus and LoseFocus (Don't worry, the example tells you how)
 - Scroller items don't know their own index. Can be somewhat dealt with by assigning them an index in a for loop.
+
+There is a [Basic example in the Docs folder of StepMania](https://github.com/RhythmLunatic/stepmania/blob/starworlds/Docs/Themerdocs/Examples/Example_Actors/ActorScroller.lua) to get you started.
+
+Additionally [all the constructors for an ActorScroller](https://github.com/RhythmLunatic/stepmania/wiki/Actor-Definitions#actorscroller) are documented in the wiki.
+
+I won't explain the constructors or the example, instead I will provide a fully functioning implementation of an ActorScroller.
+
+### Step 1: Add input handling in metrics
+This example will use the 'simple' input handling of [CodeMessageCommand](https://github.com/RhythmLunatic/stepmania/wiki/MessageCommands#codemessagecommand).
+Paste the CodeNames section in your custom screen and edit it accordingly. For this example the custom screen is called "ScreenSelectChapter".
+```ini
+[ScreenSelectChapter]
+#Your standard stuff that every screen has. Since this is a custom screen, Fallback="ScreenWithMenuElements".
+Fallback="ScreenWithMenuElements"
+PrevScreen="ScreenTitleMenu"
+NextScreen="ScreenSelectDifficulty"
+
+#This is the part you want to copy and paste.
+CodeNames="Left,Right,Down,Up,Select,Start,Back"
+CodeLeft="Left"
+CodeRight="Right"
+CodeDown="Down"
+CodeUp="Up"
+CodeSelect="Select"
+CodeStart="Start"
+CodeBack="Back"
+```
+
+### Step 2: Adding the scroller
+Now declare your scroller somewhere in a screen layer. This example uses "ScreenSelectChapter overlay".
+```lua
+--The thing you want to be displayed in the ActorScroller. It has to be a table because I said so.
+local scrollerItemTable = {"Item 1", "Item 2", "Item 3", "Item 4"}
+
+--Declare your ActorScroller.
+local as = Def.ActorScroller{
+    --Like I said, the example and the wiki tells you everything you need to know about these constructors.
+    NumItemsToDraw=0,
+    SecondsPerItem=.3,
+    TransformFunction=function(self,offset,itemIndex,numItems)
+        self:y(80*offset);
+    end,
+
+    -- Scroller commands
+    InitCommand=cmd(rotationz,15;xy,325,SCREEN_CENTER_Y;SetFastCatchup,true),
+    --This is the input handler for the scroller.
+    CodeMessageCommand=function(self, param)
+        if param.Name == "Up" or param.Name == "Left" then
+            if self:GetDestinationItem() > 0 then
+                self:SetDestinationItem(self:GetDestinationItem()-1);
+                SOUND:PlayOnce(THEME:GetPathS("Common", "value"), true);
+            end;
+        elseif param.Name == "Down" or param.Name == "Right" then
+            if self:GetDestinationItem() < self:GetNumItems()-1 then
+                self:SetDestinationItem(self:GetDestinationItem()+1);
+                SOUND:PlayOnce(THEME:GetPathS("Common", "value"), true);
+            end;
+        elseif param.Name == "Start" then
+            SCREENMAN:GetTopScreen():StartTransitioningScreen("SM_GoToNextScreen");
+        elseif param.Name == "Back" then
+            SCREENMAN:GetTopScreen():StartTransitioningScreen("SM_GoToPrevScreen");
+        end;
+        --Like I said earlier, GainFocusCommand and LoseFocusCommand aren't part of an ActorScroller, they're part of ScreenSelectMaster. Therefore it has to be reimplemented.
+        for i=1,#scrollerItemTable do
+            if self:GetDestinationItem() == i then
+                self:GetChild(i):playcommand("GainFocus")
+            else
+                self:GetChild(i):playcommand("LoseFocus")
+            end;
+        end;
+    end
+}
+```
+
+Now below your scroller declaration, use a for loop to add the children to the scroller:
+
+```lua
+for i,v in ipairs(scrollerItemTable) do
+    as[#as+1] = LoadFont("Common Normal")..{
+        Name=i; --Do not forget this! You need to give the items an index!
+        Text=v;
+        GainFocusCommand=cmd(stoptweening;linear,.5;diffuse,Color("Red"));
+        LoseFocusCommand=cmd(stoptweening;linear,.5;diffuse,Color("White"));
+    };
+end;
+```
+
+Finally, add the actorscroller back to the main ActorFrame...
+```lua
+t[#t+1] = as;
+```
