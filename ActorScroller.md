@@ -2,54 +2,6 @@ ActorScroller is a built in class that's used to display menus such as the title
 
 There are two ways to load it. You can create one in lua with Def.ActorScroller{} or you can derive a screen that uses a "built in" actor scroller through metrics.
 
-# Caveats
-
-## Scroller icons draw below scroller choices
-There is a fix for this but it's not easy.
-Disable icons in metrics. Then move all your icons to the overlay of your screen in BGAnimations, for example ScreenSelectStyle overlay.
-
-Then inside your default.lua (ex. BGAnimations/ScreenSelectStyle overlay/default.lua) do:
-```lua
-local t = Def.ActorFrame{}
---This should be declared outside of an ActorFrame, InitCommand, OnCommand, etc. Right below the 'local t' declaration is a good place to put it.
-local ChoiceNames = split(",",THEME:GetMetric(Var("LoadingScreen"),"ChoiceNames"))
-
---Insert this for loop wherever you want it to display, if you want it to display on top of everything then put this at the end.
-for i,text in ipairs(ChoiceNames) do
-    t[#t+1] = LoadActor("Choice_"..text)..{ --Ex. Choice_Easy, Choice_Medium, Choice_Hard
-        InitCommand=cmd(Center);
-        MenuSelectionChangedMessageCommand=function(self)
-            if SCREENMAN:GetTopScreen():GetSelectionIndex(GAMESTATE:GetMasterPlayerNumber())+1 == i then
-                --Do whatever you would do in GainFocusCommand here
-                self:visible(true)
-            else
-                --Do whatever you would do in LoseFocusCommand here
-                self:visible(false)
-            end;
-        end;
-    };
-end;
-
-return t;
-```
-
-## ScreenSelectMaster (metrics) derived scrollers can't execute lua
-
-Add an OffCommand to your screen's overlay layer:
-```lua
-t[#t+1] = Def.ActorFrame{
-  OffCommand=function(self)
-    --This assumes you already have the variable 'local ChoiceNames', if you don't then copy paste it from the above example
-    local choice = ChoiceNames[SCREENMAN:GetTopScreen():GetSelectionIndex(GAMESTATE:GetMasterPlayerNumber())+1]
-    if choice == "Easy" then --Replace Easy with the choice you defined in metrics, of course.
-      --Do something here...
-    elseif choice == "Arcade" then
-      --Do something here...
-    end
-  end
-}
-```
-
 # Creating one using metrics.ini
 This is much easier but doesn't give you full control.
 
@@ -60,7 +12,7 @@ Pros:
 
 Cons:
 - Can only have one.
-- Limited to executing gamecommands when you press start. (This can kind of be worked around, see above)
+- Limited to executing gamecommands when you press start. (This can kind of be worked around, see ceveats section)
 
 
 To get started, simply define a new screen then set fallback as ScreenSelectMaster. Here is a basic scroller you can copy and paste:
@@ -176,6 +128,54 @@ There are other metrics values available but it's unlikely you'll need them unle
 | IdleCommentSeconds | float | For the announcer. |
 | IdleTimeoutSeconds | float | ??? |
 | UpdateOnMessage | MessageCommand? | Possibly subscribes to a broadcast? |
+
+## Caveats when using ScreenSelectMaster scrollers
+
+### Scroller icons draw below scroller choices
+There is a fix for this but it's not easy.
+Disable icons in metrics. Then move all your icons to the overlay of your screen in BGAnimations, for example ScreenSelectStyle overlay.
+
+Then inside your default.lua (ex. BGAnimations/ScreenSelectStyle overlay/default.lua) do:
+```lua
+local t = Def.ActorFrame{}
+--This should be declared outside of an ActorFrame, InitCommand, OnCommand, etc. Right below the 'local t' declaration is a good place to put it.
+local ChoiceNames = split(",",THEME:GetMetric(Var("LoadingScreen"),"ChoiceNames"))
+
+--Insert this for loop wherever you want it to display, if you want it to display on top of everything then put this at the end.
+for i,text in ipairs(ChoiceNames) do
+    t[#t+1] = LoadActor("Choice_"..text)..{ --Ex. Choice_Easy, Choice_Medium, Choice_Hard
+        InitCommand=cmd(Center);
+        MenuSelectionChangedMessageCommand=function(self)
+            if SCREENMAN:GetTopScreen():GetSelectionIndex(GAMESTATE:GetMasterPlayerNumber())+1 == i then
+                --Do whatever you would do in GainFocusCommand here
+                self:visible(true)
+            else
+                --Do whatever you would do in LoseFocusCommand here
+                self:visible(false)
+            end;
+        end;
+    };
+end;
+
+return t;
+```
+
+### can't execute lua
+
+Add an OffCommand to your screen's overlay layer:
+```lua
+t[#t+1] = Def.ActorFrame{
+  OffCommand=function(self)
+    --This assumes you already have the variable 'local ChoiceNames', if you don't then copy paste it from the above example
+    local choice = ChoiceNames[SCREENMAN:GetTopScreen():GetSelectionIndex(GAMESTATE:GetMasterPlayerNumber())+1]
+    if choice == "Easy" then --Replace Easy with the choice you defined in metrics, of course.
+      --Do something here...
+    elseif choice == "Arcade" then
+      --Do something here...
+    end
+  end
+}
+```
 
 # Creating one using lua
 Using lua instead of metrics provides some benefits (along with some drawbacks).
