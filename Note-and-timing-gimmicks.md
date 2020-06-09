@@ -31,6 +31,7 @@ StepMania natively supports negative scroll speeds. Nothing special is needed to
 Notes with a negative scroll speed will be drawn upwards instead of downwards.
 
 Example:
+
 ![negative scroll speed example](http://imgur.com/8g4UQv2l.png)
 
 If you cannot input - in the editor you need to remap the - to something else like select.
