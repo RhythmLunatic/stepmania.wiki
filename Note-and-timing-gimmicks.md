@@ -22,5 +22,19 @@ Make a warp that lands on a segment with a scrolling factor of 0. then 0.25 afte
 ## Stutter gimmick
 Add a delay for the length of time until the next note.
 
+## Alternative stutter gimmick
+Combine stop + warp, add a stop and warp for the length of time to the next note.
+
+## Negative Scroll
+To replicate the BBKKBKK effect.
+StepMania natively supports negative scroll speeds. Nothing special is needed to use them.
+Notes with a negative scroll speed will be drawn upwards instead of downwards.
+
+Example:
+![negative scroll speed example](http://imgur.com/8g4UQv2l.png)
+
+If you cannot input - in the editor you need to remap the - to something else like select.
+
+
 ## Fake Notes
 Press N/M in the editor to switch between special note types (Mine/Lift/Fake) to insert fakes.
