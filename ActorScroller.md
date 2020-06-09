@@ -268,7 +268,7 @@ Now below your scroller declaration, use a for loop to add the children to the s
 ```lua
 for i,v in ipairs(scrollerItemTable) do
     as[#as+1] = LoadFont("Common Normal")..{
-        Name=i; --Do not forget this! You need to give the items an index!
+        Name=i; --Do not forget this! You need to give the items an index for GainFocus and LoseFocus to work!
         Text=v;
         GainFocusCommand=cmd(stoptweening;linear,.5;diffuse,Color("Red"));
         LoseFocusCommand=cmd(stoptweening;linear,.5;diffuse,Color("White"));
