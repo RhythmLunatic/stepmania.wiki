@@ -34,6 +34,14 @@ Example:
 
 ![negative scroll speed example](http://imgur.com/8g4UQv2l.png)
 
+While playing the song it will appear as
+
+:arrow_lower_left: :black_square_button: :yellow_square: :black_square_button: :black_square_button:
+
+:black_square_button: :black_square_button: :yellow_square: :black_square_button: :arrow_lower_right: 
+
+:arrow_lower_left: :black_square_button: :yellow_square: :black_square_button: :black_square_button:
+
 If you cannot input - in the editor you need to remap the - to something else like select.
 
 
