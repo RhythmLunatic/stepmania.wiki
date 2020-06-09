@@ -194,7 +194,7 @@ There is a [Basic example in the Docs folder of StepMania](https://github.com/Rh
 
 Additionally [all the constructors for an ActorScroller](https://github.com/RhythmLunatic/stepmania/wiki/Actor-Definitions#actorscroller) are documented in the wiki.
 
-I won't explain the constructors or the example, instead I will provide a fully functioning implementation of an ActorScroller.
+I won't explain the constructors or the example since you should read it yourself. I will provide a fully functioning ActorScroller implementation including GainFocus/LoseFocus and input handling.
 
 ### Step 1: Add input handling in metrics
 This example will use the 'simple' input handling of [CodeMessageCommand](https://github.com/RhythmLunatic/stepmania/wiki/MessageCommands#codemessagecommand).
