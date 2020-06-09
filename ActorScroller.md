@@ -252,7 +252,7 @@ local as = Def.ActorScroller{
             SCREENMAN:GetTopScreen():StartTransitioningScreen("SM_GoToPrevScreen");
         end;
         --Like I said earlier, GainFocusCommand and LoseFocusCommand aren't part of an ActorScroller, they're part of ScreenSelectMaster. Therefore it has to be reimplemented.
-        for i=1,#scrollerItemTable do
+        for i=1,#scrollerItemTable do --self:GetNumItems() might work better?
             if self:GetDestinationItem() == i then
                 self:GetChild(i):playcommand("GainFocus")
             else
