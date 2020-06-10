@@ -46,9 +46,9 @@ Executed as the screen is being exited (Ex: Player picked a choice in a menu)
 
 ## StartTransitioningCommand
 
-Executed as the screen is being entered or exited?
+This is supposed to play when a screen activates its transition to go to the next screen, but there are irregularities as to when it plays.
 
-Problems: The behaviour of this command is different between 5.1 and 5.3. In 5.1 it will play at the same time as an OnCommand.
+The behaviour of this command is different between 5.1 and 5.3. In 5.1 it will play at the same time as an OnCommand. (I'm not sure this is intended behavior?)
 
 ## Condition
 If this evaluates to false, the actor will not be created.
