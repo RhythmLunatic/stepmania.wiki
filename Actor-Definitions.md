@@ -48,7 +48,28 @@ Executed as the screen is being exited (Ex: Player picked a choice in a menu)
 
 This is supposed to play when a screen activates its transition to go to the next screen, but there are irregularities as to when it plays.
 
-The behaviour of this command is different between 5.1 and 5.3. In 5.1 it will play at the same time as an OnCommand. (I'm not sure this is intended behavior?)
+The behaviour of this command is different between 5.1 and 5.3. In 5.1 it will play at the same time as an OnCommand.
+
+Supposedly StartTransitioningCommand will be fired when the screen begins to transition to the next screen, so it being played when the screen reaches its "On" state in 5.1 should be regarded as a glitch, not intended behavior.
+
+In Transition.cpp:
+```cpp
+void Transition::StartTransitioning( ScreenMessage send_when_done )
+{
+    if( m_State != waiting )
+        return;	// ignore
+	
+    // If transition isn't loaded don't set state to transitioning.
+    // We assume elsewhere that m_sprTransition is loaded.
+    if( !m_sprTransition.IsLoaded() )
+        return;
+	
+    m_sprTransition->PlayCommand( "StartTransitioning" );
+
+    m_MessageToSendWhenDone = send_when_done;
+    m_State = transitioning;
+}
+```
 
 ## Condition
 If this evaluates to false, the actor will not be created.
