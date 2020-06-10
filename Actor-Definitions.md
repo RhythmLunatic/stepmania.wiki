@@ -44,6 +44,10 @@ Executed as the screen is displayed. Useful for animations as the player enters 
 
 Executed as the screen is being exited (Ex: Player picked a choice in a menu)
 
+## StartTransitioningCommand
+
+Executed as the screen is being entered or exited?
+
 ## Condition
 If this evaluates to false, the actor will not be created.
 Example:
