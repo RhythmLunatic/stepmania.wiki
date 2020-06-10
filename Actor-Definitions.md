@@ -48,6 +48,8 @@ Executed as the screen is being exited (Ex: Player picked a choice in a menu)
 
 Executed as the screen is being entered or exited?
 
+Problems: The behaviour of this command is different between 5.1 and 5.3. In 5.1 it will play at the same time as an OnCommand.
+
 ## Condition
 If this evaluates to false, the actor will not be created.
 Example:
