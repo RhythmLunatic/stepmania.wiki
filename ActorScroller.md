@@ -226,7 +226,7 @@ local scrollerItemTable = {"Item 1", "Item 2", "Item 3", "Item 4"}
 --Declare your ActorScroller.
 local as = Def.ActorScroller{
     --Like I said, the example and the wiki tells you everything you need to know about these constructors.
-    NumItemsToDraw=0,
+    NumItemsToDraw=0, --DON'T LEAVE THIS AT 0!!!! You can use NumItemsToDraw=#scrollerItemTable if you want.
     SecondsPerItem=.3,
     TransformFunction=function(self,offset,itemIndex,numItems)
         self:y(80*offset);
