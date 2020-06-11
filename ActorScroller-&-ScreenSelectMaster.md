@@ -1,14 +1,15 @@
-ActorScroller is a built in class that's used to display menus such as the title screen, play mode, and style select.
+ScreenSelectMaster is a built in class that's used to display menus such as the title screen, play mode, and style select.
 
-There are two ways to load it. You can create one in lua with Def.ActorScroller{} or you can derive a screen that uses a "built in" actor scroller through metrics.
+There is also ActorScroller, a similar class that behaves mostly the same.
 
-# Creating one using metrics.ini
-This is much easier but doesn't give you full control.
+# ScreenSelectMaster
+This is much easier to implement but doesn't give you full control.
 
 Pros:
 - Input handling already works
 - Easier and usually quicker to implement.
 - GainFocusCommand and LoseFocusCommand works for any actor in the scroller.
+- Tweening items works.
 
 Cons:
 - Can only have one.
@@ -177,8 +178,8 @@ t[#t+1] = Def.ActorFrame{
 }
 ```
 
-# Creating one using lua
-Using lua instead of metrics provides some benefits (along with some drawbacks).
+# ActorScroller
+Using ActorScroller instead of ScreenSelectMaster provides some benefits (along with some drawbacks).
 
 Pros:
 - Can have as many scrollers in one screen as you want. For example you can show a popup actorscroller asking if you want to play the tutorial when they select a choice.
@@ -188,13 +189,14 @@ Pros:
 Cons:
 - Must implement your own input handler (Don't worry, the example tells you how)
 - Must reimplement GainFocus and LoseFocus (Don't worry, the example tells you how)
+- For tweens to work, actors must be wrapped in an ActorFrame.
 - Scroller items don't know their own index. Can be somewhat dealt with by assigning them an index in a for loop.
 
 There is a [Basic example in the Docs folder of StepMania](https://github.com/RhythmLunatic/stepmania/blob/starworlds/Docs/Themerdocs/Examples/Example_Actors/ActorScroller.lua) to get you started.
 
 Additionally [all the constructors for an ActorScroller](https://github.com/RhythmLunatic/stepmania/wiki/Actor-Definitions#actorscroller) are documented in the wiki.
 
-I won't explain the constructors or the example since you should read it yourself. I will provide a fully functioning ActorScroller implementation including GainFocus/LoseFocus and input handling.
+I won't explain the constructors or the example since you should read it yourself, but I'll provide an example with input handling taken care of.
 
 ### Step 1: Add input handling in metrics
 This example will use the 'simple' input handling of [CodeMessageCommand](https://github.com/RhythmLunatic/stepmania/wiki/MessageCommands#codemessagecommand).
@@ -226,8 +228,8 @@ local scrollerItemTable = {"Item 1", "Item 2", "Item 3", "Item 4"}
 --Declare your ActorScroller.
 local as = Def.ActorScroller{
     --Like I said, the example and the wiki tells you everything you need to know about these constructors.
-    NumItemsToDraw=0, --DON'T LEAVE THIS AT 0!!!! You can use NumItemsToDraw=#scrollerItemTable if you want.
-    SecondsPerItem=.3,
+    NumItemsToDraw=0, --DON'T LEAVE THIS AT 0!!!! You can use NumItemsToDraw=(#scrollerItemTable)*2 if you want.
+    SecondsPerItem=.3, --If you change this to 0, the scroller will not move.
     TransformFunction=function(self,offset,itemIndex,numItems)
         self:y(80*offset);
     end,
@@ -251,7 +253,8 @@ local as = Def.ActorScroller{
         elseif param.Name == "Back" then
             SCREENMAN:GetTopScreen():StartTransitioningScreen("SM_GoToPrevScreen");
         end;
-        --Like I said earlier, GainFocusCommand and LoseFocusCommand aren't part of an ActorScroller, they're part of ScreenSelectMaster. Therefore it has to be reimplemented.
+
+        --GainFocus and LoseFocus aren't part of ActorScroller, they're part of ScreenSelectMaster. So we'll reimplement them.
         for i=1,#scrollerItemTable do --self:GetNumItems() might work better?
             if self:GetDestinationItem() == i then
                 self:GetChild(i):playcommand("GainFocus")
@@ -267,11 +270,14 @@ Now below your scroller declaration, use a for loop to add the children to the s
 
 ```lua
 for i,v in ipairs(scrollerItemTable) do
-    as[#as+1] = LoadFont("Common Normal")..{
+    --Need to wrap in an ActorFrame for GainFocus & LoseFocus to work properly.
+    as[#as+1] = Def.ActorFrame{
         Name=i; --Do not forget this! You need to give the items an index for GainFocus and LoseFocus to work!
-        Text=v;
-        GainFocusCommand=cmd(stoptweening;linear,.5;diffuse,Color("Red"));
-        LoseFocusCommand=cmd(stoptweening;linear,.5;diffuse,Color("White"));
+        LoadFont("Common Normal")..{
+            Text=v;
+            GainFocusCommand=cmd(stoptweening;linear,.5;diffuse,Color("Red"));
+            LoseFocusCommand=cmd(stoptweening;linear,.5;diffuse,Color("White"));
+        };
     };
 end;
 ```
@@ -280,3 +286,5 @@ Finally, add the actorscroller back to the main ActorFrame...
 ```lua
 t[#t+1] = as;
 ```
+
+
