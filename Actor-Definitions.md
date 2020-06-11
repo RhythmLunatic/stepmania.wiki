@@ -172,11 +172,9 @@ Normally the scroller will only calculate the next point for the actor to scroll
 
 ## ~~GainFocusCommand & LoseFocusCommand~~
 
-These two commands are not part of an ActorScroller. In fact, they're from ScreenSelectMaster. However, people who use ScreenSelectMaster derived ActorScrollers assume them to be part of ActorScroller anyways.
+These two commands are not part of an ActorScroller. In fact, they're from ScreenSelectMaster. However since the two classes are nearly identical in nature that people expect GainFocus & LoseFocus to be in ActorScroller too.
 
-If your ActorScroller is defined in metrics (aka a screen derived from `ScreenSelectMaster`) GainFocus and LoseFocus will function. HOWEVER, if your ActorScroller is defined in lua (`Def.ActorScroller{}`) they will not.
-
-Please see the ActorScroller documentation page for a workaround.
+Check out the [ActorScroller Sample](https://github.com/RhythmLunatic/stepmania/wiki/ActorScroller-&-ScreenSelectMaster#step-2-adding-the-scroller) if you need GainFocusCommand and LoseFocusCommand in an ActorScroller.
 
 # ActorSound
 # Banner
