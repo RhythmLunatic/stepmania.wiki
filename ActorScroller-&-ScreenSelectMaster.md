@@ -1,15 +1,14 @@
-ScreenSelectMaster is a built in class that's used to display menus such as the title screen, play mode, and style select.
+ScreenSelectMaster is a built in screen that's used to display menus such as the title screen, play mode, and style select.
 
-There is also ActorScroller, a similar class that behaves mostly the same.
+There is also ActorScroller, a similar lua based Actor that behaves mostly the same.
 
 # ScreenSelectMaster
-This is much easier to implement but doesn't give you full control.
+This is much easier to implement than ActorScroller but doesn't give you full control.
 
 Pros:
 - Input handling already works
 - Easier and usually quicker to implement.
 - GainFocusCommand and LoseFocusCommand works for any actor in the scroller.
-- Tweening items works.
 
 Cons:
 - Can only have one.
@@ -196,7 +195,7 @@ There is a [Basic example in the Docs folder of StepMania](https://github.com/Rh
 
 Additionally [all the constructors for an ActorScroller](https://github.com/RhythmLunatic/stepmania/wiki/Actor-Definitions#actorscroller) are documented in the wiki.
 
-I won't explain the constructors or the example since you should read it yourself, but I'll provide an example with input handling taken care of.
+I won't explain the constructors or the example since you should read it yourself, but I'll provide an example with input handling and GainFocus/LoseFocus taken care of.
 
 ### Step 1: Add input handling in metrics
 This example will use the 'simple' input handling of [CodeMessageCommand](https://github.com/RhythmLunatic/stepmania/wiki/MessageCommands#codemessagecommand).
@@ -234,7 +233,7 @@ local as = Def.ActorScroller{
         self:y(80*offset);
     end,
 
-    -- Scroller commands
+    -- Scroller commands. This is an example InitCommand.
     InitCommand=cmd(rotationz,15;xy,325,SCREEN_CENTER_Y;SetFastCatchup,true),
     --This is the input handler for the scroller.
     CodeMessageCommand=function(self, param)
@@ -255,7 +254,7 @@ local as = Def.ActorScroller{
         end;
 
         --GainFocus and LoseFocus aren't part of ActorScroller, they're part of ScreenSelectMaster. So we'll reimplement them.
-        for i=1,#scrollerItemTable do --self:GetNumItems() might work better?
+        for i=1,self:GetNumItems() do
             if self:GetDestinationItem() == i then
                 self:GetChild(i):playcommand("GainFocus")
             else
