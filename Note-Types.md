@@ -17,6 +17,4 @@ Advanced note syntax: `{note type|attribute|fake flag|unused flag}`.
 
 fake flag: if 1, this note is a fake note. If 0, this note is judged normally.
 
-unused flag: it is reserved. Currently unused and ignored. If implemented it would probably be used for bonus note subtypes such as x2, x4, x6, x8, arrow notes, number notes in pump.
-
-While the unused flag is never used in StepF2, it would likely be for bonus notes. There are currently no plans to implement such a flag in StepF2 as far as I know, and as far as I know the flag does nothing.
+unused flag: Currently reserved. Never used in StepF2, if implemented it would probably be used for bonus note subtypes such as x2, x4, x6, x8, arrow notes, number notes in pump. There are currently no plans to implement such a flag in StepF2 and as far as I know the flag does nothing.
