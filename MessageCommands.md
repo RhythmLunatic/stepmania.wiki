@@ -308,10 +308,13 @@ Triggered when a judgment happens, either because a player stepped on a note or 
 | ---------- | ----------- |
 | Player | Either PLAYER_1 or PLAYER_2 |
 | MultiPlayer | If they're multiplayer, probably |
+| FirstTrack | The track number that this judgment happened on (the first one if it's a jump) |
 | TapNoteSccre | The TapNoteScore |
 | Early | True if early, false if late |
 | TapNoteOffset | Offset of the judgement |
 | HoldNoteScore | The HoldNoteScore |
+
+When mines are avoided or hit, only Player, TapNoteScore, and FirstTrack are parameters.
 
 ### ComboChanged
 
