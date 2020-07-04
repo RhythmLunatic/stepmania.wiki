@@ -25,6 +25,7 @@ Another example:
 #SONG:In The Groove 2/Funk Factory:;
 #SONG:In The Groove 3/Disconnected Zeo:;
 ```
+
 # Header content
 Header Content is any course-defining data, such as the title, banner, and other parameters.
 ## #COURSE
@@ -37,9 +38,7 @@ The title of the course, transliterated into english. Ex. `#COURSETRANSLIT:My Co
 The author of the course.
 
 ## #REPEAT
-If this is present, the course does not end.
-Useful for endless & workout courses.
-Ex. `#REPEAT:YES;`
+If this is present, the course does not end and it is designated as an endless course.
 
 ## #LIVES
 The maximum(?) number of lives attainable in the course. Enabling this will automatically force your course into an Oni course. Ex. `#LIVES:4;`
@@ -141,3 +140,21 @@ Multiple mods can be assigned like this:
 # Some information for themers
 
 If a song in a course uses a wildcard to pick a song like `#SONG:*:Medium:2x;`, doing `course:GetCourseEntry(i):GetSong();` (where course is the instance of your course and i is the index of the song) will return `nil`. Make sure you account for that and indicate that the song is random in the course screen.
+
+
+# Course Typing Priority
+Aka "What happens when I have multiple tags for different types in a course"? First of all you shouldn't do this, but if you do it anyways...
+```cpp
+ CourseType Course::GetCourseType() const 
+ { 
+ 	if( m_bRepeat ) 
+ 		return COURSE_TYPE_ENDLESS; 
+ 	if( m_iLives > 0 )  
+ 		return COURSE_TYPE_ONI; 
+ 	if( !m_vEntries.empty()  &&  m_vEntries[0].fGainSeconds > 0 ) 
+ 		return COURSE_TYPE_SURVIVAL; 
+ 	return COURSE_TYPE_NONSTOP; 
+ } 
+```
+
+In human terms, #GAINSECONDS has the highest priority, #LIVES has the second highest priority, and #REPEAT has the third highest priority.
