@@ -114,31 +114,24 @@ do not allow you to change difficulties ).
 
 Finally, `award*`, where `*` is a number, allows you to control how many lives the player gains from successfully completing a course in Oni mode.
 
-You can also apply modifiers in this string, but noteskin picking is currently nonfunctional.
+You can also apply modifiers that persist throughout the whole song in this string, but noteskin picking is currently nonfunctional.
 
-Ex. `#SONG:StepMania 5\Springtime:21:nodifficult,c999;`
+Ex. `#SONG:StepMania 5\Springtime:21:nodifficult,sudden;`
 
 ## #MODS
 To add [Modifiers](https://github.com/stepmania/stepmania/wiki/List-of-Song-Modifiers), place a #MODS tag above the #SONG tag with your modifiers.
 
-Modifiers can be assigned in a variety of formats, the most effective three being the following:
+Modifiers can be assigned in a variety of formats:
 
 1. Repeated Modifier Block w/ Length:
 ```
 #MODS:TIME=0.500:LEN=0.500:MODS=2x;
 #MODS:TIME=1.500:LEN=0.500:MODS=0.5x;
 ```
-2. Nested Modifier Block w/ Length:
+2. Repeated Modifier Block w/ Ends:
 ```
-#MODS:
-	TIME=0.500:LEN=0.500:MODS=2x;
-	TIME=1.500:LEN=0.500:MODS=0.5x;
-```
-3. Nested Modifier Block w/ Ends:
-```
-#MODS:
-	TIME=0.500:END=1.000:MODS=2x;
-	TIME=1.500:END=1.500:MODS=0.5x;
+#MODS:TIME=0.500:END=1.000:MODS=2x;
+#MODS:TIME=1.500:END=1.500:MODS=0.5x;
 ```
 
 Multiple mods can be assigned like this:
