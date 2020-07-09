@@ -291,6 +291,8 @@ This one's obvious.
 
 It will only trigger when the FailType is set to Immediate.
 
+If you want to check if the player's health reached 0 at any point, use the `HealthStateChanged` MessageCommand above instead and check for HealthState_Dead.
+
 | Parameters | Description |
 | ---------- | ----------- |
 | PlayerNumber | Either PLAYER_1 or PLAYER_2 |
