@@ -289,7 +289,7 @@ Activated whenever a player's health state changes...
 ### PlayerFailed
 This one's obvious.
 
-It will only trigger when the FailType is set to Immediate.
+It will only trigger when the FailType is other than Off or EndOfSong (So Immediate or ImmediateContinue).
 
 If you want to check if the player's health reached 0 at any point, use the `HealthStateChanged` MessageCommand above instead and check for HealthState_Dead.
 
