@@ -289,6 +289,8 @@ Activated whenever a player's health state changes...
 ### PlayerFailed
 This one's obvious.
 
+It will only trigger when the FailType is set to Immediate.
+
 | Parameters | Description |
 | ---------- | ----------- |
 | PlayerNumber | Either PLAYER_1 or PLAYER_2 |
