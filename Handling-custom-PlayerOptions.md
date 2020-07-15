@@ -113,7 +113,7 @@ local judgmentToLoad = ActiveModifiers[pname(player)]["JudgmentGraphic"];
 ```
 
 # 5. Saving at the end of the round (Optional?)
-It seems that while StepMania is supposed to know when to save a profile but there are points where it does not occur, perhaps due to using a custom stage system like RIO or maybe it's a StepMania bug. Either way, it can be manually called. **Only do this if profile saving is not functioning properly, as saving twice wastes time and file access is slow!**
+It seems that while StepMania is supposed to know when to save a profile there are times when it does not occur, perhaps due to using a custom stage system like RIO or maybe it's a StepMania bug. Either way, it can be manually called. **Only do this if profile saving is not functioning properly, as saving twice wastes time and file access is slow!**
 
 * If your theme uses ScreenProfileSaveSummary it can be done at that point, as ScreenProfileSaveSummary is used instead of ScreenProfileSave when the round is over.
 * If you're using Event Mode you should be saving after every song during ScreenProfileSave.
