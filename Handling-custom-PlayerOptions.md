@@ -1,3 +1,5 @@
+**This tutorial has not been tested. If it doesn't work create an issue on the repo.**
+
 In order to add more options to a profile, you must implement custom saving/handling of variables. Since I only use SL-PlayerOptions, this tutorial will be how to implement RIO's hacked up version of SL-PlayerOptions.
 
 SL-PlayerOptions is short for "Simply Love-PlayerOptions", as the system was originally written by quietly-turning for Simply Love.
