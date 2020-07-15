@@ -51,7 +51,7 @@ Now use the helper function to copy the default values to the player values. Thi
 
 You must copy the default to the the player values at the beginning of each round before the login screen so any changed values brought over from the previous round are erased. (Those of you who know what you're doing: Yes, you can use setenv instead to ensure the table is deleted at the end of the round.)
 
-For RIO this process is done in [99 InitGame.lua](https://github.com/RhythmLunatic/raveitout/blob/master/Scripts/99%20InitGame.lua#L110-L117)
+For RIO this process is done in [99 InitGame.lua](https://github.com/RhythmLunatic/raveitout/blob/master/Scripts/99%20InitGame.lua#L110-L117) and 99 InitGame.lua is called in the screen where our team logo is shown (After the game over screen, during the attract loop, after exiting the system options).
 
 ```lua
 --It may be advantageous for you to do ["PlayerNumber_P1"] = table.shallowcopy(PlayerDefaults) instead if you would like to access the player options using ActiveModifiers[PLAYER_1] instead of ActiveModifiers["P1"].
