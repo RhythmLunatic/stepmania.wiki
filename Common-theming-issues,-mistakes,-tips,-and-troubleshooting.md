@@ -28,6 +28,9 @@ BGAnimations/ScreenSystemLayer overlay has been overwritten and is missing the m
 ## Actor not appearing in ActorFrame
 If you've manually inserted it into the ActorFrame at a specific index, remember that lua is 1-indexed and actors at an index of 0 and below will not be compiled.
 
+## Called GAMESTATE:GetCurrentStage() on the final stage but it's returning a regular stage index instead of Stage_Final
+The returned value changes depending on if you called it in InitCommand or OnCommand, for whatever reason.
+
 # Common beginner mistakes and solutions
 List of things that beginners do. Don't do this!! Every beginning themer should read this before it's too late and you have to spend hours fixing your theme!
 ## Lack of ActorFrames / Not understanding the purpose of an ActorFrame
