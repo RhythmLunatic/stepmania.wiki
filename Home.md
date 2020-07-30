@@ -5,8 +5,4 @@ Only articles that I have 100% written are here since the mainline sm wiki doesn
 
 All articles in this wiki are CC BY-SA 3.0, if you edit something then you are agreeing that your modifications will also be CC BY-SA 3.0.
 
-## Fancy mission effects
-
-## Themer help
-
-## Lua
+Check the sidebar for navigation.
