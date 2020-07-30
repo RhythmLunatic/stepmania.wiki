@@ -13,7 +13,7 @@
 * [Handling custom PlayerOptions](Handling-custom-PlayerOptions)
 * [Preferred Sort](Preferred-Sort)
 # Documentation
-* [ActorScroller & ScreenSelectMaster](ActorScroller-&-ScreenSelectMaster)
+* [ActorScroller & ScreenSelectMaster](ActorScroller-&-ScreenSelectMaster) (Also a tutorial)
 * [Actor Definitions](Actor-Definitions)
 * [effectclock](effectclock)
 * [gamecommands](gamecommands)
