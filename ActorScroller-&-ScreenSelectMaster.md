@@ -90,7 +90,7 @@ return Def.ActorFrame{
 ## Metrics Glossary
 | Metrics values | type | What they do |
 | -------------- | ---- | ------------ |
-| WrapCursor | bool | Possibly allows you the cursor to loop back to the first item after reaching the end? |
+| WrapCursor | bool | Allows you the cursor to loop back to the first item after reaching the end. |
 | ScrollerSecondsPerItem | float | The time it takes for your scroller to move from one selection to another. If set to 0, the scroller will not move. |
 | ScrollerNumItemsToDraw | int | Number of items to draw. duh. |
 | ScrollerTransform | Transform Function | The scroller transform function. |
@@ -98,8 +98,8 @@ return Def.ActorFrame{
 | ShowIcon | bool | If the scroller should load additional actors from Graphics/ScreenName Icon Choice (For example, ScreenSelectPlayMode icon Choice). Unlike scroll choice, icons do not change position when you scroll. Also read the description for PerChoiceIconElement. |
 | ShowCursor | bool | If the scroller should load additional actors from Graphics/ScreenName CursorPX (For example, ScreenSelectDifficulty CursorP1 and ScreenSelectDifficulty CursorP2). This seems to be for the difficulty select in MAX~EXTREME style themes. |
 | ShowScroller | bool | If the scroller should load actors from Graphics/ScreenName Scroll Choice (For example, ScreenSelectPlayMode Scroll Choice). Setting this to false would defeat the purpose of your scroller... Also read the description for PerChoiceIconElement. |
-| WrapScroller | bool | ??? |
-| LoopScroller | bool | ??? |
+| WrapScroller | bool | Changes the appearance of the WrapCursor metric if it is set to true. What this option does specifically is unknown, but having WrapScroller and LoopScroller on will make the cursor loop forever instead of jumping back to the start with WrapCursor enabled. |
+| LoopScroller | bool | Changes the appearance of the WrapCursor metric if it is set to true. What this option does specifically is unknown, but having WrapScroller and LoopScroller on will make the cursor loop forever instead of jumping back to the start with WrapCursor enabled. |
 | ScrollerX <br> ScrollerY | float | Take a wild guess. |
 | PerChoiceIconElement | bool | If this is true, instead of loading 'Graphics/ScreenName Icon Choice' for every choice, it will instead load 'Graphics/ScreenName Icon ChoiceNAME_OF_CHOICE', where NAME_OF_CHOICE is the name of the choice defined in ChoiceNames of your metrics. I really recommend keeping this false since it's unnecessary and makes your theme very messy. |
 PerChoiceScrollElement | bool | Same as above except for 'Graphics/ScreenName Scroll Choice'. I really recommend keeping this false since it's unnecessary and makes your theme very messy. |
