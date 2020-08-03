@@ -6,3 +6,5 @@ Only articles that I have 100% written are here since the mainline sm wiki doesn
 All articles in this wiki are CC BY-SA 3.0, if you edit something then you are agreeing that your modifications will also be CC BY-SA 3.0.
 
 Check the sidebar for navigation.
+
+Support me writing articles for the wiki because you know nobody else will! https://ko-fi.com/rhythmlunatic
