@@ -255,7 +255,8 @@ local as = Def.ActorScroller{
 
         --GainFocus and LoseFocus aren't part of ActorScroller, they're part of ScreenSelectMaster. So we'll reimplement them.
         for i=1,self:GetNumItems() do
-            if self:GetDestinationItem() == i then
+            -- C++ is 0-indexed while lua is 1-indexed. So 0 is the minimum for an ActorScroller even though lua items start at 1.
+            if self:GetDestinationItem() == i-1 then
                 self:GetChild(i):playcommand("GainFocus")
             else
                 self:GetChild(i):playcommand("LoseFocus")
