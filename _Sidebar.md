@@ -1,3 +1,4 @@
+[Homepage](/)
 # SM-RIO  & general help
 * [Common problems with SM-RIO](Common-problems-with-SM-RIO)
 * [Manually assembling the latest build of SM-RIO](manually-assembling-the-latest-build-of-Rave-It-Out)
