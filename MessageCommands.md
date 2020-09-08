@@ -54,7 +54,7 @@ Self explanatory.
 | ---------- | ----------- | ----------- |
 | Beat | The current beat. | float? Maybe int? |
 
-## ActorScroller related
+# ScreenSelectMaster related
 
 These commands are fired when using a screen derived from ScreenSelectMaster, ex. ScreenSelectPlayMode, ScreenSelectStyle, ScreenTitleMenu, etc
 
