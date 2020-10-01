@@ -84,3 +84,6 @@ return Def.ActorFrame{
         InitCommand=cmd(xy,_screen.cx,SCREEN_BOTTOM-60;zoom,0.75;maxwidth,SCREEN_WIDTH;wrapwidthpixels,780;maxheight,100);
     };
 };
+```
+
+The code is public domain.
