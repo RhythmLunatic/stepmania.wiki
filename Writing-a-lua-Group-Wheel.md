@@ -1,6 +1,6 @@
 [[https://arcofswords.s-ul.eu/yJPXpCVb.gif]]
 
-# How to write a lua GroupWheel
+# How to write a lua Group Wheel
 
 **No, this does not cover handling songs! This is meant to be used with the built in SongWheel!**
 
