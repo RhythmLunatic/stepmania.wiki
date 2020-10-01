@@ -13,6 +13,7 @@
 * [Circular Tweens](Circular-tween)
 * [Handling custom PlayerOptions](Handling-custom-PlayerOptions)
 * [Preferred Sort](Preferred-Sort)
+* [Writing a lua Group Wheel](Writing-a-lua-Group-Wheel)
 # Documentation
 * [ActorScroller & ScreenSelectMaster](ActorScroller-&-ScreenSelectMaster) (Also a tutorial)
 * [Actor Definitions](Actor-Definitions)
