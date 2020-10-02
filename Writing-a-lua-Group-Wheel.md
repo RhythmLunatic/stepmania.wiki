@@ -89,13 +89,17 @@ local item_mt= {
         -- Remember SetMessageCommand when used in Song NormalPart? This is that.
         -- self.container is an instance of the ActorFrame defined above. Because the actors inside the ActorFrame were given names, they can be accessed using self.container:GetChild().
 	set= function(self, info)
+                --"text" is only used if there's no banner in this wheel.
+                -- Pro Tip: Want to hide numbered prefixes? Use this:
+                -- string.gsub(info,"^%d%d? ?%- ?", "")
+                -- It will make a string like "08-PRIME 2" -> "PRIME 2"
                 self.container:GetChild("text"):settext(info)
 		local banner = SONGMAN:GetSongGroupBannerPath(info);
 		if banner == "" then
-			self.container:GetChild("banner"):Load(THEME:GetPathG("common","fallback banner.png"));
+                        self.container:GetChild("banner"):Load(THEME:GetPathG("common","fallback banner.png"));
 			self.container:GetChild("text"):visible(true);
   		else
-  			self.container:GetChild("banner"):Load(banner);
+                        self.container:GetChild("banner"):Load(banner);
   			self.container:GetChild("text"):visible(false);
 		end;
 	end,
