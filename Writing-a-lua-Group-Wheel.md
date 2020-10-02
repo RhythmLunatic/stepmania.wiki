@@ -23,8 +23,6 @@ Tip: If you are creating a custom songwheel instead of a groupwheel, you cannot 
 Create a new file in BGAnimations/ScreenSelectMusic overlay named anything you want... I named mine "GroupSelect.lua".
 
 ```lua
--- Get screen handle so we can adjust the timer.
-local ScreenSelectMusic; --Need a handle on the current screen for reasons...
 --- since this is a group wheel, we need an array of the groups currently loaded in StepMania. So add an array. This will be used as the 'info set' for the wheel.
 local song_groups = SONGMAN:GetSongGroupNames();
 
@@ -125,7 +123,7 @@ local function CloseWheel()
 	curItem.container:GetChild("banner"):accelerate(.3):zoom(2):diffusealpha(0);
 
         --Since this is for a group wheel, this sets the new group.
-	ScreenSelectMusic:GetChild('MusicWheel'):SetOpenSection(currentGroup);
+	SCREENMAN:GetTopScreen():GetChild('MusicWheel'):SetOpenSection(currentGroup);
         --The built in wheel needs to be told the group has been changed, for whatever reason. This function does it.
 	SCREENMAN:GetTopScreen():PostScreenMessage( 'SM_SongChanged', 0.5 );
 
@@ -194,7 +192,6 @@ local t = Def.ActorFrame{
     InitCommand=cmd(diffusealpha,0);
 
     OnCommand=function(self)
-	ScreenSelectMusic = SCREENMAN:GetTopScreen();
         --Remember when we created the array song_groups? Here we finally use it.
 	scroller:set_info_set(song_groups, 1);
 
@@ -245,7 +242,7 @@ local t = Def.ActorFrame{
             --Optional. Mute the music currently playing.
             --SOUND:DimMusic(0,math.huge);
 
-            local musicWheel = ScreenSelectMusic:GetChild('MusicWheel');
+            local musicWheel = SCREENMAN:GetTopScreen():GetChild('MusicWheel');
             musicWheel:Move(0); --Work around a StepMania bug. If the input is redirected while scrolling through the built in music wheel, it will continue to scroll.
 	end;
     end;
