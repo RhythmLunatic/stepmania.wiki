@@ -207,6 +207,7 @@ local t = Def.ActorFrame{
         SCREENMAN:GetTopScreen():AddInputCallback(inputs);
 
 	--I got sick of input locking when I reloaded the screen, since the wheel isn't open when you reload the screen.
+        --You'll probably want this somewhere in an ScreenOptionsService OnCommand so you're not completely stuck and forced to close the game if you press the operator button while the group select is active.
 	SCREENMAN:set_input_redirected(PLAYER_1, false);
 	SCREENMAN:set_input_redirected(PLAYER_2, false);
     end;
