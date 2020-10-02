@@ -251,8 +251,6 @@ return t;
 
 Since this is in GroupSelect.lua, do LoadActor("GroupSelect") in ScreenSelectMusic overlay and it should work.
 
-This assumes the metric 'UseOptionsList' is true. If it's not then you have to remove the select menu checks.
-
 ## Licensing
 Since someone noted that the wiki is CC BY SA and it doesn't exactly make sense in this context, the above code is MIT. Do whatever you want as long as you credit me.
 ```
