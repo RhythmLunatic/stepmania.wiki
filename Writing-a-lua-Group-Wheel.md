@@ -5,7 +5,7 @@
 **No, this does not cover handling songs! This is meant to be used with the built in SongWheel!**
 
 ## Step 0. Prerequisites
-First off, we need Kyzentun's [item_scroller.lua](https://github.com/stepmania/stepmania/blob/master/Docs/Themerdocs/item_scroller.md). He has written a general tutorial about it [here](https://github.com/stepmania/stepmania/blob/master/Docs/Themerdocs/item_scroller.md), but the custom wheel tutorial is more about the whole input handling and groups part.
+First off, we need Kyzentun's [item_scroller.lua](https://github.com/stepmania/stepmania/blob/master/Themes/_fallback/Scripts/04%20item_scroller.lua). He has written a general tutorial about it [here](https://github.com/stepmania/stepmania/blob/master/Docs/Themerdocs/item_scroller.md), but the custom wheel tutorial is more about the whole input handling and groups part.
 
 Put item_scroller.lua in your Scripts folder like normal.
 
