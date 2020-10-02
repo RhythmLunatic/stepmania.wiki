@@ -160,7 +160,9 @@ local function inputs(event)
 			SOUND:PlayOnce(THEME:GetPathS("MusicWheel", "change"), true);
 			MESSAGEMAN:Broadcast("NextGroup");
 		elseif button == "Back" then
-			SCREENMAN:GetTopScreen():StartTransitioningScreen("SM_GoToPrevScreen"); --Because we've redirected input, we need to handle the back button ourselves instead of SM handling it. You can do whatever you want here though, like closing the wheel without picking a group.
+                        --Because we've redirected input, we need to handle the back button ourselves instead of SM handling it.
+                        --You can do whatever you want here though, like closing the wheel without picking a group.
+			SCREENMAN:GetTopScreen():StartTransitioningScreen("SM_GoToPrevScreen"); 
 		else
                         --Inputs not working? Uncomment this to check what they are.
 			--SCREENMAN:SystemMessage(button);
@@ -206,8 +208,9 @@ local t = Def.ActorFrame{
         --Add the input callback so our custom inputs() function works.
         SCREENMAN:GetTopScreen():AddInputCallback(inputs);
 
-	--I got sick of input locking when I reloaded the screen, since the wheel isn't open when you reload the screen.
-        --You'll probably want this somewhere in an ScreenOptionsService OnCommand so you're not completely stuck and forced to close the game if you press the operator button while the group select is active.
+	-- I got sick of input locking when I reloaded the screen, since the wheel isn't open when you reload the screen.
+        -- You'll probably want this somewhere in an ScreenOptionsService OnCommand so you're not completely stuck and
+        -- forced to close the game if you press the operator button while the group select is active.
 	SCREENMAN:set_input_redirected(PLAYER_1, false);
 	SCREENMAN:set_input_redirected(PLAYER_2, false);
     end;
@@ -240,10 +243,10 @@ local t = Def.ActorFrame{
             --Show the ActorFrame that holds the wheel.
             self:stoptweening():linear(.5):diffusealpha(1);
             --Optional. Mute the music currently playing.
-            --SOUND:DimMusic(0,65536);
+            --SOUND:DimMusic(0,math.huge);
 
-            local musicwheel = SCREENMAN:GetTopScreen():GetChild('MusicWheel');
-            musicwheel:Move(0); --Work around a StepMania bug. If the input is redirected while scrolling through the built in music wheel, it will continue to scroll.
+            local musicWheel = ScreenSelectMusic:GetChild('MusicWheel');
+            musicWheel:Move(0); --Work around a StepMania bug. If the input is redirected while scrolling through the built in music wheel, it will continue to scroll.
 	end;
     end;
 }
@@ -257,7 +260,7 @@ t[#t+1] = scroller:create_actors("foo", numWheelItems, item_mt, SCREEN_CENTER_X,
 return t;
 ```
 
-Since this is in GroupSelect.lua, do LoadActor("GroupSelect") in ScreenSelectMusic overlay and it should work.
+Since this is in GroupSelect.lua, do `LoadActor("GroupSelect")` in ScreenSelectMusic overlay and it should work.
 
 ## Licensing
 Since someone noted that the wiki is CC BY SA and it doesn't exactly make sense in this context, the above code is MIT. Do whatever you want as long as you credit me.
