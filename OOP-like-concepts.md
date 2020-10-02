@@ -95,4 +95,38 @@ Now let's create an instance of the class:
 MBSTATE = MBAAClass.new();
 ```
 
+## Example 3: More advanced metatables
+This is an example of a Vector2 class, commonly used in game engines like Godot.
+
+```lua
+local V2mt = {}
+V2mt.__index=V2mt
+
+function V2mt:__add(b)
+    local res = Vector2(0,0)
+    if type(b) == "number" then
+        res.x = self.x + b
+        res.y = self.y + b
+    else
+        res.x = self.x + b.x
+        res.y = self.y + b.y
+    end
+    return res;
+end
+function V2mt:__tostring()
+    return ("Vec2(%.1f, %.1f)"):format(self.x, self.y)
+end
+
+--And this function creates an instance of a Vector2 when you use Vector2() like you'd expect in any other OOP language.
+function Vector2(x,y)
+	return setmetatable( {x=x or 0, y=y or 0}, V2mt)
+end
+```
+With the Vector2 class we can add two Vector2 objects.
+```lua
+local vec2_1 = Vector2(1,2);
+local vec2_2 = Vector2(2,3);
+local vec2_result = vec2_1 + vec2_2;
+SCREENMAN:SystemMessage(tostring(vec2_result)); --Will print "Vec2(3,5)"
+```
 More help on metatables as classes is available here: http://lua-users.org/wiki/LuaClassesWithMetatable
