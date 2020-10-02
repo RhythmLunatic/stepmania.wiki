@@ -41,6 +41,7 @@ local item_mt= {
 		  		self.container= subself
 		  		subself:SetDrawByZPosition(true);
 			end;
+                        --By giving these actors names they can be individually accessed when this ActorFrame is passed in in the set and transform functions below.
 			--A text actor for the group names to be displayed.
 			Def.BitmapText{
 				Name= "text",
@@ -55,11 +56,12 @@ local item_mt= {
 	end,
         -- This is the equivalent to your ItemTransformFunction, but unlike ItemTransformFunction which updates per frame this one uses tweens.
         -- This particular example function acts like a cover flow wheel.
+        -- self.container is an instance of the ActorFrame defined above.
 	-- item_index is the index in the list, ranging from 1 to num_items.
 	-- is_focus is only useful if the disable_wrapping flag in the scroller is
 	-- set to false.
 	transform= function(self, item_index, num_items, is_focus)
-		local offsetFromCenter = item_index-math.floor(numWheelItems/2)
+                local offsetFromCenter = item_index-math.floor(numWheelItems/2)
 		self.container:stoptweening();
 		if math.abs(offsetFromCenter) < 4 then
 			self.container:decelerate(.5);
@@ -80,6 +82,7 @@ local item_mt= {
 	-- info is one entry in the info set that is passed to the scroller.
         -- So in this example, something from "song_groups" is being passed in as the 'info' argument.
         -- Remember SetMessageCommand when used in Song NormalPart? This is that.
+        -- self.container is an instance of the ActorFrame defined above. Because the actors inside the ActorFrame were given names, they can be accessed using self.container:GetChild().
 	set= function(self, info)
                 self.container:GetChild("text"):settext(info)
 		local banner = SONGMAN:GetSongGroupBannerPath(info);
@@ -106,20 +109,24 @@ So paste this in right below the wheel...
 --This function runs when you press start and changes the current song group. Since this is a group wheel.
 --We'll define it here because I said so.
 local function CloseWheel()
-        --Get the current selected group. get_info_at_focus_pos() gets the current highlighted item in the set, if you couldn't already tell. In this case it's the name of the current group being highlighted.
+        --Get the current selected group. get_info_at_focus_pos() gets whatever info is set to the currently focused wheel item in the set, if you couldn't already tell. In this case it's the name of the current focused group.
+        --In simpler terms, think of it like song_groups[current_pos], where current_pos is a hypothetical variable that has the current position of the wheel (The wheel does not actually have positions, this is an example).
 	local currentGroup = scroller:get_info_at_focus_pos();
-        --One of the benefits of a custom wheel is being able to transform a single item in the wheel instead of all of them. This gets the current highlighted item in the wheel.
+        --One of the benefits of a custom wheel is being able to transform a single item in the wheel instead of all of them. This gets the current focused actor in the wheel's set of wheel items.
 	local curItem = scroller:get_actor_item_at_focus_pos();
-        --This transform function zooms in the item.
+        --This transform function zooms in the actor.
 	curItem.container:GetChild("banner"):accelerate(.3):zoom(2):diffusealpha(0);
 
         --Since this is for a group wheel, this sets the new group.
 	ScreenSelectMusic:GetChild('MusicWheel'):SetOpenSection(currentGroup);
         --The built in wheel needs to be told the group has been changed, for whatever reason. This function does it.
 	SCREENMAN:GetTopScreen():PostScreenMessage( 'SM_SongChanged', 0.5 );
+
+        --Set the input redirection back off so they can actually scroll the regular wheel.
         SCREENMAN:set_input_redirected(PLAYER_1, false);
         SCREENMAN:set_input_redirected(PLAYER_2, false);
-        MESSAGEMAN:Broadcast("StartSelectingSong");
+        --Optional. If you want something to react to selecting a new group, you can broadcast a MessageCommand.
+        --MESSAGEMAN:Broadcast("StartSelectingSong");
 end;
 
 --And now, our input handler for the wheel we wrote, so we can actually move the wheel.
@@ -130,7 +137,6 @@ local function inputs(event)
         local pn= event.PlayerNumber
 	local button = event.button
 	-- If the PlayerNumber isn't set, the button isn't mapped.  Ignore it.
-	--Also we only want it to activate when they're NOT selecting the difficulty.
 	if not pn then return end
 	-- If it's a release, ignore it.
 	if event.type == "InputEventType_Release" then return end
