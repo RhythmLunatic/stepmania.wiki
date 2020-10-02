@@ -191,7 +191,7 @@ local t = Def.ActorFrame{
 
         --Scroll the wheel to the correct song group.
 	local curGroup = GAMESTATE:GetCurrentSong():GetGroupName();
-	for key,value in pairs(info_set) do
+	for key,value in pairs(song_groups) do
 	    if curGroup == value then
 		scroller:scroll_by_amount(key-1)
 	    end
