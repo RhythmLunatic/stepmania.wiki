@@ -130,8 +130,8 @@ local function CloseWheel()
         --Set the input redirection back off so they can actually scroll the regular wheel.
         SCREENMAN:set_input_redirected(PLAYER_1, false);
         SCREENMAN:set_input_redirected(PLAYER_2, false);
-        --Optional. If you want something to react to selecting a new group, you can broadcast a MessageCommand.
-        --MESSAGEMAN:Broadcast("StartSelectingSong");
+        --We need to broadcast this since the actorframe the wheel holds isn't in the scope of CloseWheel() and we want the wheel to hide after pressing center... We'll get back to it later.
+        MESSAGEMAN:Broadcast("StartSelectingSong");
 end;
 
 --And now, our input handler for the wheel we wrote, so we can actually move the wheel.
@@ -171,7 +171,7 @@ end;
 
 ## Step 3. Insert the custom wheel in an ActorFrame, and handle opening the wheel
 
-You are most likely wondering why opening the wheel is being handled separately from the input code above. That's because we need to manipulate the ActorFrame the wheel is in to hide/show the wheel and doing it from the inputs() function is more difficult.
+You are most likely wondering why opening the wheel is being handled separately from the input code above. That's because we need to manipulate the ActorFrame the wheel is in to hide/show the wheel and doing it from the inputs() function is more difficult. By using CodeMessageCommand, self (this ActorFrame) is passed in as an argument and can be manipulated easily.
 
 The CodeNames section of my [ScreenSelectMusic] section in metrics.ini looks like this. So define yours in metrics.ini too.
 ```ini
@@ -216,12 +216,11 @@ local t = Def.ActorFrame{
     SongChosenMessageCommand=function(self)
         isPickingDifficulty = true;
     end;
-	TwoPartConfirmCanceledMessageCommand=cmd(sleep,.1;queuecommand,"PickingSong");
-	SongUnchosenMessageCommand=cmd(sleep,.1;queuecommand,"PickingSong");
-	
-	PickingSongCommand=function(self)
-		isPickingDifficulty = false;
-        end;
+    TwoPartConfirmCanceledMessageCommand=cmd(sleep,.1;queuecommand,"PickingSong");
+    SongUnchosenMessageCommand=cmd(sleep,.1;queuecommand,"PickingSong");
+    PickingSongCommand=function(self)
+        isPickingDifficulty = false;
+    end;
 
     --And now, handle opening the wheel.
     CodeMessageCommand=function(self,param)
@@ -245,6 +244,12 @@ local t = Def.ActorFrame{
             local musicWheel = SCREENMAN:GetTopScreen():GetChild('MusicWheel');
             musicWheel:Move(0); --Work around a StepMania bug. If the input is redirected while scrolling through the built in music wheel, it will continue to scroll.
 	end;
+    end;
+
+    --Remember when I said the ActorFrame isn't in the scope of CloseWheel() and we'd get back to it? This is it.
+    --When CloseWheel() is activated it broadcasts StartSelectingSong, this recieves it and disappears the wheel.
+    StartSelectingSongMessageCommand=function(self)
+        self:stoptweening():linear(.5):diffusealpha(0);
     end;
 }
 ```
