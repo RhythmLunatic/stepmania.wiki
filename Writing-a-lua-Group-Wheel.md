@@ -9,6 +9,13 @@ First off, we need Kyzentun's [item_scroller.lua](https://github.com/stepmania/s
 
 Put item_scroller.lua in your Scripts folder like normal.
 
+Since this is a group select, you'd want these in your metrics.ini:
+```ini
+[MusicWheel]
+UseSectionsWithPreferredGroup=true
+OnlyShowActiveSection=true
+```
+
 ## Step 1. Creating the wheel
 
 Tip: If you are creating a custom songwheel instead of a groupwheel, you cannot use ScreenSelectMusic derivatives because it would conflict with the built in wheel. So define `[ScreenSelectMusicCustom]` with `fallback="ScreenWithMenuElements"` in metrics.ini and use it instead. Yes, this means you have to write everything the built in wheel would do, good luck.
