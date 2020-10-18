@@ -48,8 +48,10 @@ Self explanatory.
 ## GameSoundManager
 (This is mostly global, but it's only really usable during gameplay or if you've configured your theme's audio to align to the beat)
 
-### BeatCrossed
+### CrossedBeat
+Triggers when the current beat of the current playing song is crossed. Essentially the same as `effectclock,'beat'`.
 
+Usable anywhere. You can even use it during ScreenSelectMusic for cool effects if effectclock isn't suitable for you!
 | Parameters | Description | Return Type |
 | ---------- | ----------- | ----------- |
 | Beat | The current beat. | float? Maybe int? |
