@@ -298,6 +298,21 @@ set to `true` or `false`, defaults to false if omitted. When set to true the Rag
 set to `true` or `false`, defaults to false if omitted. When set to true it will be muted if MuteActions is on.
 # Sprite
 Sprite class for displaying static or animated sprites. Will also play video files.
+
+You can set texture hints in the filename of a sprite. They do various things. For example: `testimage (stretch) (doubleres).png` sets the stretch and doubleres hint.
+
+| hint | what it does |
+| ---- | ------------ |
+| doubleres | Indicates that the image is high resolution and should be displayed at half the size your theme would normally display actors (The size of actors is determined by the ScreenHeight metric). This is useful when you want to make a 1080p theme without having to meticulously position your actors, so you use ScreenHeight=540 and give all the sprites the doubleres hint. |
+| dither | ??? |
+| stretch | Allows usage of customtexturerect and texcoordvelocity commands without graphical corruption. |
+| mipmaps | ??? |
+| nomipmaps | ??? |
+| grayscale | If the image is marked grayscale, then use all bits not used for alpha for the intensity.  This way, if an image has no alpha, you get an 8-bit grayscale; if it only has boolean transparency, you get a 7-bit grayscale. |
+| alphamap | This indicates that the only component in the texture is alpha; assume all color is white. |
+| 32bpp | Sets the color depth of the sprite to 32 bits. (I'm not sure why you'd ever need this) |
+| 16bpp | Same thing as 32bpp except 16 bits. |
+
 ## Texture
 Sets the texture of the sprite.
 ## Frames
