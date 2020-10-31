@@ -221,6 +221,9 @@ Def.BitmapText{
 # DeviceList
 # DifficultyIcon
 # DynamicActorScroller
+An ActorScroller that can add and delete children on the fly.
+
+It has no lua bindings, so it's useless to the end user.
 # FadingBanner
 # GradeDisplay
 # GraphDisplay
