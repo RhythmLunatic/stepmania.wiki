@@ -307,6 +307,7 @@ You can set texture hints in the filename of a sprite. They do various things. F
 | hint | what it does |
 | ---- | ------------ |
 | doubleres | Indicates that the image is high resolution and should be displayed at half the size your theme would normally display actors (The size of actors is determined by the ScreenHeight metric). This is useful when you want to make a 1080p theme without having to meticulously position your actors, so you use ScreenHeight=540 and give all the sprites the doubleres hint. |
+| res 123x456 | Override the resolution of your graphic. 123 would be the width and 456 the height in this example. |
 | dither | ??? |
 | stretch | Allows usage of customtexturerect and texcoordvelocity commands without graphical corruption. |
 | mipmaps | ??? |
