@@ -13,9 +13,9 @@ Many more global commands can be found by looking at [MessageManager.cpp](https:
 
 Executed when a button mapped in the CodeNames section in your screen's section in metrics.ini is pressed.
 
-To map buttons, you first specify the name of the code you want to create in the CodeNames value. The codes can be named anything as long as you map them below.
+To map buttons, you first specify the name of the code you want to create in the CodeNames value. The codes can be named anything as long as you map them below. Then you create a value named CodeNameOfCode where NameOfCode is the code you've specified before. This value contains the combination you want to use.
 
-An example section:
+An example section that defines two codes named Favorites1 and Favorites2:
 ```ini
 [MyCoolScreen]
 CodeNames="Favorites1,Favorites2"
