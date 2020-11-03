@@ -24,7 +24,7 @@ CodeNames="Favorites1,Favorites2"
 # ~ = Released
 # + = At The Same Time
 CodeFavorites1="UpLeft+UpRight"
-CodeRight="Up,Up,Up"
+CodeFavorites2="Up,Up,Up"
 ```
 
 | Parameters | Description | Return Type |
