@@ -302,3 +302,6 @@ if song:GetTranslitMainTitle() == "Tohoku EVOLVED" then
     end;
 end;
 ```
+
+## Sprite profiles
+Ever needed to use a spritesheet with different animation states? [Look no further.](https://quietly-turning.github.io/Lua-For-SM5/Actors/Sprite)
