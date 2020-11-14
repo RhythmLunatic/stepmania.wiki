@@ -45,10 +45,17 @@ end
 local q;
 
 local function lowLevelInputs(inputs, rawInputs, fDeltaTime)
+    --[[
+    fDeltaTime is the time between this function being called last, which is dependent on your frame rate.
+    Usually it's 0.0167 (60fps), so 10 * 0.0167 = move 0.1667 every frame
+    If it's 120fps it would be 10*0.0083 but since it's being called twice as fast it's the same speed. Same for 30fps, 144fps, or other frame rates.
+    Make sure you use fDeltaTime or your screen will break on higher/lower frame rates!
+    ]]
+    local moveSpeed = 10*fDeltaTime;
     if has_value(inputs,"MenuLeft") then
-        q:x(GetX()-5);
+        q:x(GetX()-moveSpeed);
     elseif has_value(inputs,"MenuRight") then
-        q:x(GetX()+5);
+        q:x(GetX()+moveSpeed);
     end;
 end;
 
