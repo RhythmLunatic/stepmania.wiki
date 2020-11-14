@@ -17,7 +17,7 @@ Screen for menus. Refer to [The other documentation](https://github.com/RhythmLu
 Like ScreenSelectMusic but only provides the OptionsList. Good if you want to use your own MusicWheel but still have access to the OptionsList.
 
 # ScreenLowLevelInput
-A screen that checks a pressed button every frame, for when you need low level inputs. It exposes a **SetInputCallback(inputs, rawInputs, fDeltaTime)** function.
+A screen that checks a pressed button every frame, for when you need low level inputs. It exposes a **SetInputCallback(func)** function.
 
 To utilize it, add a `SCREENMAN:GetTopScreen():SetInputCallback(lowLevelInputs);` to the OnCommand of any actor in any layer of your screen, where your function would be named lowLevelInputs.
 
