@@ -27,3 +27,44 @@ The function takes three arguments: inputs, rawInputs, fDeltaTime.
 | inputs | {string} | An array of strings containing mapped inputs. Will not include inputs that aren't mapped, of course. |
 | rawInputs | {string} | An array of strings containing all pressed inputs, the raw keys before being mapped to a controller. Includes unmapped keys. |
 | fDeltaTime | float | The time since the last frame was displayed. You should take this into account so your game logic is preformed at a constant speed, ex. movement speed is 10*fDeltaTime |
+
+## Quick and dirty example
+This example will move an actor across the screen every frame.
+
+```lua
+function has_value (tab, val)
+    for index, value in ipairs(tab) do
+    	if value == val then
+            return true
+        end
+    end
+    return false
+end
+
+-- The quad inside the ActorFrame will be assigned here.
+local q;
+
+local function lowLevelInputs(inputs, rawInputs, fDeltaTime)
+    if has_value(inputs,"MenuLeft") then
+        q:x(GetX()-5);
+    elseif has_value(inputs,"MenuRight") then
+        q:x(GetX()+5);
+    end;
+end;
+
+local t = Def.ActorFrame{
+    OnCommand=function(self)
+        SCREENMAN:GetTopScreen():SetInputCallback(lowLevelInputs);
+        --Pro tip: AddInputCallback still works. You can have one low level input and multiple high level input callbacks.
+    end;
+    Def.Quad{
+        Name='Quad';
+        InitCommand=cmd(setsize,100,100;Center);
+        OnCommand=function(self)
+            q = self;
+        end;
+    };
+}
+
+return t;
+```
