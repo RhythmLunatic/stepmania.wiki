@@ -1,4 +1,4 @@
-ScreenSelectMaster is a built in screen that's used to display menus such as the title screen, play mode, and style select.
+[ScreenSelectMaster](https://github.com/RhythmLunatic/stepmania/blob/starworlds/src/ScreenSelectMaster.cpp) is a built in screen that's used to display menus such as the title screen, play mode, and style select.
 
 There is also ActorScroller, a similar lua based Actor that behaves mostly the same.
 
@@ -87,6 +87,18 @@ return Def.ActorFrame{
 }
 ```
 
+## Commands Glossary
+All commands can also be used inside metrics if `UseIconMetrics=true` in metrics.
+| Command Name |  When it's activated |
+| ------------ | -------------------- |
+| GainFocus | Run when the icon gains focus |
+| LoseFocus | Run when the icon loses focus |
+| SwitchToPageX | Run when pages are switched (For MAX~EXTREME style themes) |
+| LostSelectedLoseFocus | ??? |
+| Change | ??? |
+| InitialSelection | Only played when DOUBLE_PRESS_TO_SELECT is true. Maybe plays on first press? |
+| OffFocused <br> OffUnfocused | Plays when the screen activates its 'off' state.
+
 ## Metrics Glossary
 | Metrics values | type | What they do |
 | -------------- | ---- | ------------ |
@@ -106,6 +118,7 @@ PerChoiceScrollElement | bool | Same as above except for 'Graphics/ScreenName Sc
 | SharedSelection | bool | If there are one or two cursors. I think ShowCursor has to be true for this to work. |
 | ChoiceNames | string | A string containing the choices you want in your scroller. For example: "Game,Freestyle,Customize" |
 | ChoiceXXXX | [gamecommand](https://github.com/RhythmLunatic/stepmania/wiki/gamecommands) | Where XXXX is a choice you defined with ChoiceNames. The command set here will be executed when pressing start. For example, `ChoiceFreestyle="applydefaultoptions;text,FREE STYLE;setenv,GameMode,freestyle;screen,ScreenSelectPlayMode"` |
+| IconChoicePosFunction | function | Unknown purpose. Seems to be a function that returns a table of positions when given the number of choices. Perhaps used to position differently depending on number of elements in the scroller (Like IIDX' mode select screens?) |
 
 There are other metrics values available but it's unlikely you'll need them unless you're an advanced themer or trying to do something from the MAX~EXTREME era.
 
@@ -124,7 +137,7 @@ There are other metrics values available but it's unlikely you'll need them unle
 | CursorPXOffsetXFromIcon <br> CursorPXOffsetYFromIcon | float | Where PX is P1, P2... You need to define it for all the players. | 
 | DisabledColor| color | I have no idea what this does. |
 | DoublePressToSelect | bool | Take a wild guess. |
-| IconChoiceXSwitchToPage1Command <br> IconChoiceXSwitchToPage2Command <br> IconChoiceXOnCommand <br> IconChoiceXOffCommand <br> IconChoiceXOffFocusedCommand <br> IconChoiceXOffUnfocusedCommand | Command (You know, like cmd()) | Where X is the icon index. There is no reason to ever use this. |
+| IconChoiceXSwitchToPage1Command <br> IconChoiceXSwitchToPage2Command <br> IconChoiceXOnCommand <br> IconChoiceXOffCommand <br> IconChoiceXOffFocusedCommand <br> IconChoiceXOffUnfocusedCommand | Command (You know, like cmd()) | Where X is the icon index. The same as using commands in a lua scroller. |
 | IdleCommentSeconds | float | For the announcer. |
 | IdleTimeoutSeconds | float | ??? |
 | UpdateOnMessage | MessageCommand? | Possibly subscribes to a broadcast? |
