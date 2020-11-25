@@ -10,6 +10,7 @@
 * [Common theming issues, mistakes, tips, and troubleshooting](Common-theming-issues,-mistakes,-tips,-and-troubleshooting)
 * [OOP-like concepts](OOP-like-concepts)
 ### Tutorials
+* [Animation Basics](Animation-Basics)
 * [Reading and writing text to disk](Reading-and-writing-files-to-disk)
 * [Circular Tweens](Circular-tween)
 * [Handling custom PlayerOptions](Handling-custom-PlayerOptions)
