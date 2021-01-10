@@ -370,7 +370,7 @@ Executed when your animation is finished (If this is an animated sprite)
 
 # StepsDisplay
 # StepsDisplayList
-An actor that displays all the steps a song has and handles cursors for you. Used mainly in the song select screen.
+An actor that displays all the steps a song has and handles cursors for you. Used mainly in the song select screen, this actor is perfect for a PIU style difficulty display.
 
 This actor must be given a name. The name will be used to load settings from metrics. For example, naming it "StepsDisplayListRow" will load settings from the `[StepsDisplayListRow]` category from metrics.
 
