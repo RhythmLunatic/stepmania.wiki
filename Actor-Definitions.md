@@ -370,6 +370,14 @@ Executed when your animation is finished (If this is an animated sprite)
 
 # StepsDisplay
 # StepsDisplayList
+An actor that displays all the steps a song has and handles cursors for you. Used mainly in the song select screen.
+
+This actor must be given a name. The name will be used to load settings from metrics. For example, naming it "StepsDisplayListRow" will load settings from the `[StepsDisplayListRow]` category from metrics.
+
+Note that even if P2 (Or P3 & P4 if using RIO) isn't joined, CursorP2 and CursorP2Frame MUST be loaded. Simply hide them using the `player` command.
+
+In the source code this is named DifficultyList.cpp.
+
 # TextBanner
 # WorkoutGraph
 Workout mode is removed from SM-RIO, so it doesn't matter.
