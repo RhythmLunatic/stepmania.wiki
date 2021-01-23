@@ -5,7 +5,47 @@ Usually to utilize some of the actors and functions in these screens you would m
 [ScreenDebug]
 Fallback="ScreenWithOptionsList"
 ```
-"ScreenDebug" is then the name of your new screen.
+"ScreenDebug" is then the name of your new screen, and will load on top of the predefined values in "ScreenWithOptionsList".
+
+If you don't want to fall back on anything for some reason, you can also manually choose what class you want and fall back on "Screen". Note that this requires filling out all the metrics values, so you'd rarely want this.
+
+```ini
+[ScreenWithStartButton]
+Class="ScreenInstructions"
+Fallback="Screen"
+```
+
+# ScreenWithMenuElements
+
+The base screen most screens derive from.
+
+Does not have any special input handlers, so you have to write your own using lua.
+
+# ScreenWithMenuElementsBlank
+
+The same as ScreenWithMenuElements but no background is shown.
+
+# ScreenWithMenuElementsSimple
+
+No idea. I don't think this screen has any changes, so its implementation is probably unfinished?
+
+# ScreenPrompt
+
+Screen with yes, no, and cancel options
+
+# ScreenInstructions
+
+It's identical to ScreenWithMenuElements but Back and Start is mapped to go to the previous or next screen.
+
+(Why this is called ScreenInstructions is a mystery, as nothing in this screen requires instructions... It should be called ScreenWithStartButton or something)
+
+Since this screen class doesn't have a predefined screen already, to use it you would have to do this:
+
+```ini
+[ScreenWithStartButton]
+Class="ScreenInstructions"
+Fallback="ScreenWithMenuElements"
+```
 
 # ScreenSelectMusic
 Provides the MusicWheel. Also provides the OptionsList if you've enabled it in metrics.
