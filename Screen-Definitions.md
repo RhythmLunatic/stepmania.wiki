@@ -47,6 +47,64 @@ Class="ScreenInstructions"
 Fallback="ScreenWithMenuElements"
 ```
 
+# ScreenSplash
+
+A loading screen.
+
+If SM_DoneFadingIn is broadcast then it will prepare the next screen, and if the timer reaches zero it will start transitioning to the next screen. (Editor note: What is SM_DoneFadingIn?)
+
+This screen also handles pressing start and back.
+
+Allowing start can be disabled with the metric `AllowStartToSkip`.
+
+# ScreenHowToPlay
+
+I have no idea how this screen works. (Insert documentation here please)
+
+Appears to pull from `ThemePath/Other/<ScreenName> steps.ssc` (or .sm), which is almost always `ScreenHowToPlay steps.ssc`
+
+If you have the correct 3D models it can also act like the DDR Extreme how to play screen.
+
+# ScreenAttract
+
+It's part of the attract cycle. Use this screen as a fallback if you want something in the attract cycle.
+
+While in pay mode, you cannot press start on this screen unless you have enough coins to start.
+
+| metric | type | information |
+| --------- | ---- | ----------- |
+| ResetGameState | bool | Reset GameState upon entering this screen. |
+| AttractVolume | bool | Determines if this screen should listen to the SoundVolumeAttract preference or not.<br>If the metric is true (default) then music volume is determined by the SoundVolumeAttract preference, configurable in StepMania's options menu.<br>If the metric is false then sound will always play. |
+
+# ScreenJukebox
+
+| metric | type | information |
+| --------- | ---- | ----------- |
+| AllowAdvancedModifiers | bool | If dark and stealth modifiers can be shown. |
+
+# ScreenDemonstration
+
+Screen for playing a random song during the attract sequence. This screen is actually based off ScreenJukebox.
+
+| metric | type | information |
+| --------- | ---- | ----------- |
+| SecondsToShow | int | Seconds to show this screen. |
+| AllowStyleTypes | string | Comma separated list of styles to show. Usually only "TwoPlayersTwoSides".
+| DifficultiesToShow | string | Comma separated list of difficulties to show. Default is "easy,medium" |
+
+The song to pick for demonstration is like this:
+
+1. If a course with the same name as the theme is found, use songs from the course.
+2. Songs from the course MUST be fixed.
+3. If no course is found OR no fixed course entries were found, pick from the preferred song group. (What is the preferred song group? Is it random?)
+4. Now, search for a valid song within the array of songs we found.
+5. The song must be normally displayed, which means it must be unlocked. (If this song isn't listed in the unlocks, it is also unlocked).
+6. The song must not only have beginner steps.
+7. Now, search for valid steps. If any of these fail, pick a different song.
+8. The song must have a difficulty that matches a random difficulty picked in DifficultiesToShow.
+9. The steps that were picked must not be autogen.
+
+
 # ScreenSelectMusic
 Provides the MusicWheel. Also provides the OptionsList if you've enabled it in metrics.
 
