@@ -139,7 +139,7 @@ local function CloseWheel()
 end;
 
 --And now, our input handler for the wheel we wrote, so we can actually move the wheel.
-local isSelectingDifficulty = false; --You'll need this for later if you're using a TwoPartSelect.
+local isSelectingDifficulty = false; --You'll need this for later if you're using a TwoPartSelect, because you don't want to open the wheel while selecting a difficulty.
 
 local function inputs(event)
 	
@@ -164,7 +164,9 @@ local function inputs(event)
 		elseif button == "Back" then
                         --Because we've redirected input, we need to handle the back button ourselves instead of SM handling it.
                         --You can do whatever you want here though, like closing the wheel without picking a group.
-			SCREENMAN:GetTopScreen():StartTransitioningScreen("SM_GoToPrevScreen"); 
+			SCREENMAN:GetTopScreen():StartTransitioningScreen("SM_GoToPrevScreen");
+                        SCREENMAN:set_input_redirected(PLAYER_1, false);
+                        SCREENMAN:set_input_redirected(PLAYER_2, false); 
 		else
                         --Inputs not working? Uncomment this to check what they are.
 			--SCREENMAN:SystemMessage(button);
