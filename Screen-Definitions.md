@@ -1,3 +1,4 @@
+# Introduction
 Screens can provide actors written in C++.
 
 Usually to utilize some of the actors and functions in these screens you would make a screen that falls back on one of these screens. For example, to define a new screen and use the features in ScreenWithOptionsList, you would add this to metrics.ini:
@@ -31,11 +32,11 @@ No idea. I don't think this screen has any changes, so its implementation is pro
 
 # ScreenPrompt
 
-Screen with yes, no, and cancel options
+Screen with yes, no, and cancel options.
 
 # ScreenInstructions
 
-It's identical to ScreenWithMenuElements but Back and Start is mapped to go to the previous or next screen.
+It's identical to [ScreenWithMenuElements](#ScreenWithMenuElements) but Back and Start is mapped to go to the previous or next screen.
 
 (Why this is called ScreenInstructions is a mystery, as nothing in this screen requires instructions... It should be called ScreenWithStartButton or something)
 
@@ -55,7 +56,9 @@ If SM_DoneFadingIn is broadcast then it will prepare the next screen, and if the
 
 This screen also handles pressing start and back.
 
-Allowing start can be disabled with the metric `AllowStartToSkip`.
+| metric | type | information |
+| --------- | ---- | ----------- |
+| AllowStartToSkip | bool | Allow pressing the start button to go to the next screen, otherwise you'd have to wait for the timer to run out |
 
 # ScreenHowToPlay
 
@@ -78,6 +81,8 @@ While in pay mode, you cannot press start on this screen unless you have enough 
 
 # ScreenTitleMenu
 
+This screen is based off [ScreenSelectMaster](#ScreenSelectMaster).
+
 The title screen, or the join screen if you're in free play mode. It will reset gamestate when you load it.
 
 This screen listens for the NextTheme, NextTheme2, NextAnnouncer, NextAnnouncer2 combos in the [CodeDetector] section of metrics.
@@ -94,7 +99,7 @@ ScreenTitleJoin is identical to ScreenTitleMenu except there's only one choice a
 
 # ScreenDemonstration
 
-Screen for playing a random song during the attract sequence. This screen is actually based off ScreenJukebox.
+Screen for playing a random song during the attract sequence. This screen is based off [ScreenJukebox](#ScreenJukebox).
 
 | metric | type | information |
 | --------- | ---- | ----------- |
@@ -119,7 +124,7 @@ The song to pick for demonstration is like this:
 Provides the MusicWheel. Also provides the OptionsList if you've enabled it in metrics.
 
 # ScreenSelectMaster
-Screen for menus. Refer to [The other documentation](https://github.com/RhythmLunatic/stepmania/wiki/ActorScroller-&-ScreenSelectMaster) for more information.
+A screen that contains a scroller which is used for menus. Refer to [The other documentation](https://github.com/RhythmLunatic/stepmania/wiki/ActorScroller-&-ScreenSelectMaster) for more information.
 
 # ScreenWithOptionsList
 Like ScreenSelectMusic but only provides the OptionsList. Good if you want to use your own MusicWheel but still have access to the OptionsList.
