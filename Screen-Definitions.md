@@ -76,6 +76,16 @@ While in pay mode, you cannot press start on this screen unless you have enough 
 | ResetGameState | bool | Reset GameState upon entering this screen. |
 | AttractVolume | bool | Determines if this screen should listen to the SoundVolumeAttract preference or not.<br>If the metric is true (default) then music volume is determined by the SoundVolumeAttract preference, configurable in StepMania's options menu.<br>If the metric is false then sound will always play. |
 
+# ScreenTitleMenu
+
+The title screen, or the join screen if you're in free play mode. It will reset gamestate when you load it.
+
+This screen listens for the NextTheme, NextTheme2, NextAnnouncer, NextAnnouncer2 combos in the [CodeDetector] section of metrics.
+
+It will reload when you change the current play mode by holding F3, since you'd need to be able to switch between ScreenTitleMenu and ScreenTitleJoin on the fly.
+
+ScreenTitleJoin is identical to ScreenTitleMenu except there's only one choice available. There's still a scroller, it's just not shown.
+
 # ScreenJukebox
 
 | metric | type | information |
