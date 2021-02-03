@@ -34,7 +34,9 @@ No idea. I don't think this screen has any changes, so its implementation is pro
 
 # ScreenPrompt
 
-Screen with yes, no, and cancel options. This screen has no lua bindings, so it doesn't seem possible to configure beyond replacing the text.
+Screen with yes, no, and cancel options. This screen has no lua bindings, so it doesn't seem possible to configure beyond replacing the text. The screen is also hard-coded to only accept keyboard input so it's not very useful. Currently it's only used inside edit mode.
+
+There are no metrics for this screen.
 
 | actor | dependencies | information |
 | --------- | ---- | ----------- |
