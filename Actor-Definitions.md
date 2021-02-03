@@ -29,6 +29,10 @@ Example:
 }
 ```
 
+All three methods of loading actors are completely identical to the engine. LoadActor does not allow you to enter constructors, but this is a limitation of the LoadActor() function and has nothing to do with the engine. In the end the engine would see the actor as method #3 before compiling it.
+
+You can prove this for yourself by checking Themes/_fallback/Scripts/ActorDef.lua.
+
 # Universal
 These constructors & commands can be used in ANY class.
 
