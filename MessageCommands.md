@@ -11,27 +11,14 @@ Many more global commands can be found by looking at [MessageManager.cpp](https:
 
 ### CodeMessageCommand
 
-Executed when a button mapped in the CodeNames section in your screen's section in metrics.ini is pressed.
+Executed when a code mapped in the CodeNames section in your screen's section in metrics.ini is pressed.
 
-To map buttons, you first specify the name of the code you want to create in the CodeNames value. The codes can be named anything as long as you map them below. Then you create a value named CodeNameOfCode where NameOfCode is the code you've specified before. This value contains the combination you want to use.
-
-An example section that defines two codes named Favorites1 and Favorites2:
-```ini
-[MyCoolScreen]
-CodeNames="Favorites1,Favorites2"
-# @ = Holding
-# - = In Conjuction With / Then
-# ~ = Released
-# + = At The Same Time
-CodeFavorites1="UpLeft+UpRight"
-CodeFavorites2="Up,Up,Up"
-```
+Refer to [Configuring CodeMessageCommand](Configuring-CodeMessageCommand-AKA-CodeNames) for more information on how to use it.
 
 | Parameters | Description | Return Type |
 | ---------- | ----------- | ----------- |
 | Name | the name of the code you specified. So if you have `Codeleft="Left"` in metrics.ini and you press left, params.Name would be "left" | String (CodeName) |
 | PlayerNumber | PLAYER_1 or PLAYER_2 | PlayerNumber enum |
-
 
 ### ScreenChanged
 Broadcast when the screen changes, of course. Useful if you use SCREENMAN:AddNewScreenToTop()
