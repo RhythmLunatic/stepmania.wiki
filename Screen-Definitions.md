@@ -16,6 +16,8 @@ Class="ScreenInstructions"
 Fallback="Screen"
 ```
 
+If an actor built into the screen has the name set, it can be obtained with `SCREENMAN:GetTopScreen():GetChild(actor_name_here)` after the screen has reached an 'on' state. For example, the menu timer can be obtained with `SCREENMAN:GetTopScreen():GetChild("Timer");`.
+
 # ScreenWithMenuElements
 
 The base screen most screens derive from.
@@ -32,7 +34,16 @@ No idea. I don't think this screen has any changes, so its implementation is pro
 
 # ScreenPrompt
 
-Screen with yes, no, and cancel options.
+Screen with yes, no, and cancel options. This screen has no lua bindings, so it doesn't seem possible to configure beyond replacing the text.
+
+| actor | dependencies | information |
+| --------- | ---- | ----------- |
+| "Question" | Font: `ScreenName` Question | The prompt text. |
+| "Cursor" | Graphic: `ScreenName` cursor | The cursor used for the prompt. |
+| "Answer`%d`Of`%d`" (`%d` meaning a number) | None | Text for YES, NO, CANCEL |
+
+
+[Source Code](https://github.com/RhythmLunatic/stepmania/blob/starworlds/src/ScreenPrompt.cpp)
 
 # ScreenInstructions
 
