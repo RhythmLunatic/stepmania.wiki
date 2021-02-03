@@ -10,7 +10,7 @@
 * [Common theming issues, mistakes, tips, and troubleshooting](Common-theming-issues,-mistakes,-tips,-and-troubleshooting)
 * [OOP-like concepts](OOP-like-concepts)
 ### Tutorials
-* [Configuring CodeMessageCommand/CodeNames](Configuring-CodeMessageCommand-AKA-CodeNames)
+* [CodeMessageCommand / CodeNames](Configuring-CodeMessageCommand-AKA-CodeNames)
 * [Animation Basics](Animation-Basics)
 * [Reading and writing text to disk](Reading-and-writing-files-to-disk)
 * [Circular Tweens](Circular-tween)
