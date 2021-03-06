@@ -1,4 +1,6 @@
+Better known as "trigonometry class in action".
 
+# Circular Tween
 ```lua
 --[[
 x = x offset
