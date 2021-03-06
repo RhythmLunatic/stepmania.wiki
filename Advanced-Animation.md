@@ -1,6 +1,50 @@
 Better known as "trigonometry class in action".
 
+# Wavy text
+This makes wavy text that scrolls across the screen from right to left. It has two parts: The function that animates the text (named updateFunction) and the function that generates the actors to be animated.
+
+It's fairly simple: It runs through each actor in the frame. For each actor it takes the x value and moves it left at a constant speed (175 in this case), then uses sin() to calculate the y value. It's equivalent to generating a sine wave every frame by plotting all the points, except in this case it's a constantly moving range of points.
+
+Of course, text isn't the only thing you can use it for.
+
+```lua
+local function updateFunction(self,delta)
+	for n,child in pairs(self:GetChildren()) do
+		local x = child:GetX()-(delta*175)
+		if x < -1000 then
+			x=x+SCREEN_WIDTH+1200
+		end;
+		local y = math.sin(x*math.pi/(SCREEN_WIDTH/4))*30
+		child:xy(x,y)
+	end;
+end;
+
+local function getWavyTextPlusRainbow(s,x,y)
+	local letters = Def.ActorFrame{
+		OnCommand=function(self)
+			self:SetUpdateFunction(updateFunction)
+			self:y(y);
+		end;
+	};
+	local spacing = 16;
+	for i=1,#s do
+		local c = s:sub(i,i)
+		letters[i] = LoadFont("venacti/_venacti_outline 26px bold diffuse")..{
+			Name=i;
+			Text=c;
+			InitCommand=cmd(x,x-(#s)*spacing/2+i*spacing;rainbow;effectoffset,i*.1;);
+		};
+	end;
+	return letters;
+end;
+```
+
+Usage example:
+`t[#t+1]= getWavyTextPlusRainbow("Greetings from RhythmLunatic",SCREEN_CENTER_X,SCREEN_CENTER_Y);`
+
 # Circular Tween
+Knowing how the "Unit Circle" works (I hope you remember that from high school), you can create circular animations. This one is synced to the menu timer to create a circular dot that completes one rotation every second.
+
 ```lua
 --[[
 x = x offset
@@ -13,7 +57,7 @@ If you don't want to tween based on timer, make i=0, i=i+delta then stop tweenin
 local timer;
 local function updateFunction(self,delta)
 	local x, y, r = 0, 0, 36.5
-	local i = timer:GetSeconds() % 1
+	local i = timer:GetSeconds() % 1 --Obtain the decimal only. i is in the range from 0 to 0.999999999(...).
 	local angle = scale(i,0,1,1,360) * math.pi / 180
 	local ptx, pty = x + r * math.cos( angle ), y + r * math.sin( angle )
 	self:GetChild("light"):xy(ptx,pty)
