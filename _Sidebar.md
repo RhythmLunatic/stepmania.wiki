@@ -9,14 +9,14 @@
 ### Beginner stuff
 * [Common theming issues, mistakes, tips, and troubleshooting](Common-theming-issues,-mistakes,-tips,-and-troubleshooting)
 * [OOP-like concepts](OOP-like-concepts)
+* [Animation Basics](Animation-Basics)
 ### Tutorials
 * [CodeMessageCommand / CodeNames](Configuring-CodeMessageCommand-AKA-CodeNames)
-* [Animation Basics](Animation-Basics)
 * [Reading and writing text to disk](Reading-and-writing-files-to-disk)
-* [Circular Tweens](Circular-tween)
 * [Handling custom PlayerOptions](Handling-custom-PlayerOptions)
 * [Preferred Sort](Preferred-Sort)
 * [Writing a lua Group Wheel](Writing-a-lua-Group-Wheel)
+* [Advanced Animations](Advanced-Animation)
 # Documentation
 * [ActorScroller & ScreenSelectMaster](ActorScroller-&-ScreenSelectMaster) (Also a tutorial)
 * [Actor Definitions](Actor-Definitions)
