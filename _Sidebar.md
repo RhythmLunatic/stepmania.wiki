@@ -5,6 +5,7 @@
 * [Fancy chart modifiers](Fancy-chart-modifiers)
 * [Note and Timing Gimmicks](Note-and-timing-gimmicks)
 * [PacDrive Mappings](PacDrive-Mappings)
+* [Export song/chart information to CSV](Export-your-song-database-to-CSV)
 # Themer help
 ### Beginner stuff
 * [Common theming issues, mistakes, tips, and troubleshooting](Common-theming-issues,-mistakes,-tips,-and-troubleshooting)
@@ -27,3 +28,7 @@
 * [List of MessageCommands](MessageCommands)
 * [Note Types](Note-Types)
 * [Thread Variables, aka Var()](Thread-variables,-AKA-Var())
+# Junk
+* [The TO-DO list](The-TODO-list)
+* [.riobin, an unimplemented format](.riobin)
+* [HID light support hypothesis](HID-Light-support-hypothesis)
