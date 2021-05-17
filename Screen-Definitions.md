@@ -213,7 +213,8 @@ You use this screen by calling `SCREENMAN:AddNewScreenToTop("ScreenTextEntry")` 
 | --------- | ---- | ----------- |
 | Question | string | A string that is shown above the text entry line. |
 | MaxInputLength | int | Number of characters the user can enter. Usually this is 255. |
-| OnOK (optional) | function | a lua function that gets run when the screen ends (usually when enter or back is pressed). Takes the user input as an argument. |
+| OnOK (optional) | function | a lua function that gets run when the screen ends (usually when enter is pressed). Takes the user input as an argument. |
+| OnCancel (optional) | function | Like OnOK but when you press back. Takes no arguments. |
 | Validate (optional) | function | A lua function that gets run when the user presses enter or back. Takes the user input as an argument. The validation function must return both a boolean and a string. If the validation function returns false the screen will not end and instead ScreenPrompt will be shown on top with the returned string from the validation function. |
 | ValidateAppend (optional) | function | ??? |
 | FormatAnswerForDisplay (optional) | function | ??? |
