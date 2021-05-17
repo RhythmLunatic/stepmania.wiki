@@ -19,3 +19,7 @@ OnCommand for this layer is activated when you enter this screen.
 
 # Out
 OnCommand for this layer is activated when your screen is about to exit.
+
+# Cancel
+
+Only shown when a screen is cancelled. CancelCommand for this layer is activated when a screen is cancelled, which is usually when back is pressed. See [CancelCommand](Actor-Definitions) for more information and other uses.
