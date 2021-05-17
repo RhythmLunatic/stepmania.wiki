@@ -36,7 +36,9 @@ No idea. I don't think this screen has any changes, so its implementation is pro
 
 Screen with yes, no, and cancel options. This screen has no lua bindings, so it doesn't seem possible to configure beyond replacing the text. The screen is also hard-coded to only accept keyboard input so it's not very useful. Currently it's only used inside edit mode.
 
-There are no metrics for this screen.
+There are no unique metrics for this screen.
+
+To replace the text, add a function inside metrics.ini. For example: `QuestionOnCommand=%function(self) self:settext('aaa') end;`
 
 | actor | dependencies | information |
 | --------- | ---- | ----------- |
@@ -212,7 +214,7 @@ You use this screen by calling `SCREENMAN:AddNewScreenToTop("ScreenTextEntry")` 
 | Question | string | A string that is shown above the text entry line. |
 | MaxInputLength | int | Number of characters the user can enter. Usually this is 255. |
 | OnOK (optional) | function | a lua function that gets run when the screen ends (usually when enter or back is pressed). Takes the user input as an argument. |
-| Validate (optional) | function | A lua function that gets run when the user presses enter or back. Takes the user input as an argument. If the validation function returns false the screen will not end. |
+| Validate (optional) | function | A lua function that gets run when the user presses enter or back. Takes the user input as an argument. The validation function must return both a boolean and a string. If the validation function returns false the screen will not end and instead ScreenPrompt will be shown on top with the returned string from the validation function. |
 | ValidateAppend (optional) | function | ??? |
 | FormatAnswerForDisplay (optional) | function | ??? |
 | Password (optional) | bool | If `*` characters should be shown instead of the user input. If this parameter is missing it defaults to false. |
