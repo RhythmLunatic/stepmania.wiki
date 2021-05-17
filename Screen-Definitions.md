@@ -201,3 +201,64 @@ local t = Def.ActorFrame{
 
 return t;
 ```
+
+# ScreenTextEntry
+Screen for entering text from the keyboard.
+
+You use this screen by calling `SCREENMAN:AddNewScreenToTop("ScreenTextEntry")` in your screen, then initializing ScreenTextEntry by supplying its Load() command with a table of parameters.
+
+| parameter | type | information |
+| --------- | ---- | ----------- |
+| Question | string | A string that is shown above the text entry line. |
+| MaxInputLength | int | Number of characters the user can enter. Usually this is 255. |
+| OnOK (optional) | function | a lua function that gets run when the screen ends (usually when enter or back is pressed). Takes the user input as an argument. |
+| Validate (optional) | function | A lua function that gets run when the user presses enter or back. Takes the user input as an argument. If the validation function returns false the screen will not end. |
+| ValidateAppend (optional) | function | ??? |
+| FormatAnswerForDisplay (optional) | function | ??? |
+| Password (optional) | bool | If `*` characters should be shown instead of the user input. If this parameter is missing it defaults to false. |
+| InitialAnswer (optional) | string | Self explanatory. |
+| SendOnPop (optional) | ScreenMessage | If any screen message should be sent upon pressing enter. By default this is `SM_None`. |
+
+A quick example of this screen in action:
+
+```lua
+return Def.ActorFrame{
+    OnCommand=function(self)
+        SCREENMAN:AddNewScreenToTop("ScreenTextEntry");
+        local inputParams = {
+	    Question = "Enter a cheat code.",
+	    MaxInputLength = 20,
+	    OnOK = function(answer)
+	        MESSAGEMAN:Broadcast("ScreenOver",{answer=answer});
+	    end,
+	};
+	SCREENMAN:GetTopScreen():Load(inputParams);
+    end;
+	
+    CodeMessageCommand=function(self,param)
+        --Need to put in CodeNames in metrics for this to work
+        if param.Name == "Back" then
+            SCREENMAN:GetTopScreen():StartTransitioningScreen("SM_GoToNextScreen");
+        end;
+    end;
+	
+    LoadFont("Common Normal")..{
+        InitCommand=cmd(Center);
+        ScreenOverMessageCommand=function(self, params)
+            --Handle checking here if you want
+            self:settext("You entered: "..params.answer)
+        end;
+    };
+    LoadFont("Common Normal")..{
+        Text="Press back to exit.";
+        InitCommand=cmd(Center;visible,false;addy,20);
+        ScreenOverMessageCommand=function(self, params)
+            self:visible(true);
+        end;
+    };
+
+};
+```
+
+# ScreenTextEntryVisual
+visual version of ScreenTextEntry with a keyboard you can move around. It doesn't seem to be finished and crashes when you try to use it.
