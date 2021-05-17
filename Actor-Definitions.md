@@ -48,6 +48,10 @@ Executed as the screen is displayed. Useful for animations as the player enters 
 
 Executed as the screen is being exited (Ex: Player picked a choice in a menu)
 
+## CancelCommand
+
+Executed when a screen is 'cancelled', which can be for various reasons. Known uses are: when coin inserted or start pressed on an attract screen, when `SCREENMAN:GetTopScreen():Cancel()` is called from lua, when MenuBack is presed on a built in screen.
+
 ## StartTransitioningCommand
 
 This is supposed to play when a screen activates its transition to go to the next screen, but there are irregularities as to when it plays.
