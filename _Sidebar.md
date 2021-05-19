@@ -6,6 +6,7 @@
 * [Note and Timing Gimmicks](Note-and-timing-gimmicks)
 * [PacDrive Mappings](PacDrive-Mappings)
 * [Export song/chart information to CSV](Export-your-song-database-to-CSV)
+* [Launch Arguments](Launch-Arguments)
 # Themer help
 ### Beginner stuff
 * [Common theming issues, mistakes, tips, and troubleshooting](Common-theming-issues,-mistakes,-tips,-and-troubleshooting)
