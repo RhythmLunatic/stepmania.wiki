@@ -1,7 +1,6 @@
-# game
-
-# theme
-
-# language
-
-# screen
+| name | description |
+| ---- | ----------- |
+| game | |
+| theme | |
+| language | |
+| screen | |
