@@ -24,6 +24,7 @@ These metrics would go in your screen.
 | TimerSeconds | float | -1 or any value above 0 | Controls the timer seconds. If it's -1 a timer will not be loaded. |
 | TimerX <br> TimerY | float | 0 | X and Y position of the timer. |
 | TimerMetricsGroup | string | "MenuTimer" | Which timer class you want to use in your screen. |
+| ForceTimer | bool | false | If timer should still go when the timer is disabled in the options menu. |
 
 ### Timer format function
 todo
