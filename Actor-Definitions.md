@@ -18,12 +18,12 @@ Def.Sprite{
     InitCommand=cmd(zoom,0.3;addy,2;animate,false);
 };
 ```
-3. Using the `Class` constructor.
+3. Using the `Class` constructor and filling in the name of the class you want.
 
 Example:
 ```lua
 {
-    Class=Sprite,
+    Class='Sprite',
     Texture=THEME:GetPathG("","Reimu"),
     InitCommand=cmd(Center)
 }
