@@ -14,7 +14,7 @@ Then you want to open a file using the handle you just created. In this case, we
 ```lua
 local pass = Handle:Open(THEME:GetCurrentThemeDirectory().."NowPlaying.txt", 2);
 ```
-If you want to know what the '2' argument is, I suggest you click [here](https://quietly-turning.github.io/Lua-For-SM5/API/Lua.xml#RageFile_Open) and read the documentation. (Hint: It's write mode)
+The '2' in the Open argument is write mode. [You can see the other modes here.](https://quietly-turning.github.io/Lua-For-SM5/LuaAPI#Classes-RageFile-Open)
 
 Open() returns true or false depending on if the file was successfully opened. Thus, check the result and write whatever you want:
 ```lua
