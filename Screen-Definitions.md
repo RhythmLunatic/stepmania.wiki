@@ -1,3 +1,5 @@
+Use Ctrl+F to find your screen. They're not alphabetically sorted.
+
 # Introduction
 Screens can provide actors written in C++.
 
@@ -30,7 +32,7 @@ The same as ScreenWithMenuElements but no background is shown.
 
 # ScreenWithMenuElementsSimple
 
-No idea. I don't think this screen has any changes, so its implementation is probably unfinished?
+No idea. I don't think this screen has anScy changes, so its implementation is probably unfinished?
 
 # ScreenPrompt
 
@@ -139,7 +141,7 @@ The song to pick for demonstration is like this:
 Provides the MusicWheel. Also provides the OptionsList if you've enabled it in metrics.
 
 # ScreenSelectMaster
-A screen that contains a scroller which is used for menus. Refer to [The other documentation](https://github.com/RhythmLunatic/stepmania/wiki/ActorScroller-&-ScreenSelectMaster) for more information.
+A screen that contains a scroller which is used for menus. Refer to [The other documentation](/wiki/ActorScroller-&-ScreenSelectMaster) for more information.
 
 # ScreenWithOptionsList
 Like ScreenSelectMusic but only provides the OptionsList. Good if you want to use your own MusicWheel but still have access to the OptionsList.
@@ -265,3 +267,19 @@ return Def.ActorFrame{
 
 # ScreenTextEntryVisual
 visual version of ScreenTextEntry with a keyboard you can move around. It doesn't seem to be finished and crashes when you try to use it.
+
+# ScreenGameplay
+It's the gameplay screen.
+
+Has a few extra [layers](/RhythmLunatic/stepmania/wiki/Screen-Layers) prefixed by the name you picked in metrics. Remember, layers belong in the BGAnimations folder. (For example, the default name is ScreenGameplay so it would be "ScreenGameplay Failed", "ScreenGameplay ready", etc)
+
+### ready
+Played right after the 'on' tween.
+
+### go
+Played when 'ready' finishes (Why this is its own layer is a mystery to me)
+
+### failed
+OnCommand of this layer is run when both players failed.
+
+During an extra stage a timer showing how long you've survived is displayed on top of the failed layer when you fail the stage.
