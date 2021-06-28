@@ -141,7 +141,7 @@ The song to pick for demonstration is like this:
 Provides the MusicWheel. Also provides the OptionsList if you've enabled it in metrics.
 
 # ScreenSelectMaster
-A screen that contains a scroller which is used for menus. Refer to [The other documentation](/wiki/ActorScroller-&-ScreenSelectMaster) for more information.
+A screen that contains a scroller which is used for menus. Refer to [The other documentation](../ActorScroller-&-ScreenSelectMaster) for more information.
 
 # ScreenWithOptionsList
 Like ScreenSelectMusic but only provides the OptionsList. Good if you want to use your own MusicWheel but still have access to the OptionsList.
