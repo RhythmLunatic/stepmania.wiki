@@ -283,3 +283,6 @@ Played when 'ready' finishes (Why this is its own layer is a mystery to me)
 OnCommand of this layer is run when both players failed.
 
 During an extra stage a timer showing how long you've survived is displayed on top of the failed layer when you fail the stage.
+
+### cleared
+Just kidding, this layer doesn't exist. It existed in SM3.9. In modern StepMania this is "ScreenGameplay out", so make sure you name your files correctly.
