@@ -1,5 +1,7 @@
 ~~Unlike the per-machine unlock system that stock SM has, StepAMW has a per-profile unlock system.~~ Soon
 
+In order for the unlock system to function at all, the preference `HiddenSongs` has to be enabled!
+
 # Selectable
 
 ### NO
