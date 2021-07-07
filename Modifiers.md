@@ -25,6 +25,7 @@ I have no idea what this class is.
 | norecover | While using the bar type, the lifebar will not recover health. |
 | suddendeath | While using the bar type, if you miss one note you will instantly fail the song. |
 | normal-drain | While using the bar type, the lifebar will lose and recover health normally. |
+| life<br>lives | Sets the number of lives for the battery lifebar. Ex. `4 lives` or `1 life` or `3 life`.
 
 # Failtype related
 Some of these have two names for 3.9 compatibility reasons.
