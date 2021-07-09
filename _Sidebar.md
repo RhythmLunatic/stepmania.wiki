@@ -29,6 +29,8 @@
 * [List of MessageCommands](MessageCommands)
 * [Note Types](Note-Types)
 * [Thread Variables, aka Var()](Thread-variables,-AKA-Var())
+# Arcade Hardware
+* [RGB Lights over serial](RGB-Light-Support-over-serial)
 # Junk
 * [The TO-DO list](The-TODO-list)
 * [.riobin, an unimplemented format](.riobin)
