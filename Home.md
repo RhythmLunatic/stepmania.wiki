@@ -1,5 +1,5 @@
-# StepMania-RaveItOut
-Wiki for SM-RIO
+# StepAMWorks Wiki
+Wiki for StepAMW
 
 Only articles that I have 100% written are here since the mainline sm wiki doesn't have any licensing terms and I don't want DMCAs, so if something isn't here file an issue or check https://github.com/stepmania/stepmania/wiki
 
