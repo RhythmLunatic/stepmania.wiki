@@ -24,6 +24,7 @@
 * [Actor Definitions](Actor-Definitions)
 * [effectclock](effectclock)
 * [gamecommands](gamecommands)
+* [Modifiers](Modifiers)
 * [Screen Class Definitions](Screen-Definitions)
 * [Screen Layers](Screen-Layers)
 * [List of MessageCommands](MessageCommands)
