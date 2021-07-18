@@ -32,6 +32,8 @@
 * [Thread Variables, aka Var()](Thread-variables,-AKA-Var())
 # Arcade Hardware
 * [RGB Lights over serial](RGB-Light-Support-over-serial)
+# Engine Help
+[Common engine issues, mistakes, tips, and troubleshooting](Common-engine-issues,-mistakes,-tips,-and-troubleshooting)
 # Junk
 * [The TO-DO list](The-TODO-list)
 * [.riobin, an unimplemented format](.riobin)
