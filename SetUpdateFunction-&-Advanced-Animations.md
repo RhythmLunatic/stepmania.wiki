@@ -2,6 +2,30 @@ Better known as "trigonometry class in action".
 
 These two examples use SetUpdateFunction, which is a function that takes two arguments: The actorframe that called this function and the time between the last time it was called, which is the time between each frame rendered onscreen.
 
+A very simple example looks this:
+
+```lua
+local function updateFunction(self,delta)
+    local actor = self:GetChild("Text");
+    if actor:GetX() > SCREEN_WIDTH then --If it goes offscreen, reset it
+        actor:x(0)
+    else
+        --Move the actor towards the right at the rate at which StepMania is currently updating the screen
+        actor:x(actor:GetX()+delta*10)
+    end;
+end;
+
+return Def.ActorFrame{
+    InitCommand=function(self)
+         self:SetUpdateFunction(updateFunction);
+    end;
+    LoadFont("Common Normal")..{
+         Name="Text";
+         Text="Hello World!";
+    };
+}
+```
+
 # Wavy text
 This makes wavy text that scrolls across the screen from right to left. It has two parts: The function that animates the text (named updateFunction) and the function that generates the actors to be animated.
 
