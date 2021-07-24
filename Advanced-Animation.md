@@ -1,5 +1,7 @@
 Better known as "trigonometry class in action".
 
+These two examples use SetUpdateFunction, which is a function that takes two arguments: The actorframe that called this function and the time between the last time it was called, which is the time between each frame rendered onscreen.
+
 # Wavy text
 This makes wavy text that scrolls across the screen from right to left. It has two parts: The function that animates the text (named updateFunction) and the function that generates the actors to be animated.
 
