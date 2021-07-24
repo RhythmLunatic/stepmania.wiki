@@ -109,7 +109,7 @@ Basic class that every other actor takes from.
 Basic class that holds other actors.
 
 ## UpdateRate
-Amount to multiply the delta time by when updating, which is only used for [SetUpdateFunction](Advanced-Animation) and nothing else. (Why this is a const is a mystery).
+Amount to multiply the delta time by when updating, which is only used for [SetUpdateFunction](SetUpdateFunction-&-Advanced-Animations) and nothing else. (Why this is a const is a mystery).
 
 ## FOV
 The angular width of the field of view used to render children. Affects z angle.
