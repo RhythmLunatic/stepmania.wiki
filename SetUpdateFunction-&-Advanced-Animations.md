@@ -6,7 +6,7 @@ A very simple example looks this:
 
 ```lua
 local function updateFunction(self,delta)
-    local actor = self:GetChild("Text");
+    local actor = self:GetChild("Text"); --Obtain the actor named 'Text' defined in the ActorFrame below.
     if actor:GetX() > SCREEN_WIDTH then --If it goes offscreen, reset it
         actor:x(0)
     else
