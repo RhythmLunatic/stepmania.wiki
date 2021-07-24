@@ -109,7 +109,7 @@ Basic class that every other actor takes from.
 Basic class that holds other actors.
 
 ## UpdateRate
-Amount to multiply the delta time by when updating. (TODO: what does this mean?)
+Amount to multiply the delta time by when updating, which is only used for [SetUpdateFunction](Advanced-Animation) and nothing else. (Why this is a const is a mystery).
 
 ## FOV
 The angular width of the field of view used to render children. Affects z angle.
@@ -132,6 +132,7 @@ AmbientColor= ".75,.75,.75",
 DiffuseColor= "0,0,.25",
 SpecularColor= ".25,0,0",
 ```
+
 # ActorFrameTexture
 Refer to [Docs/Themerdocs/Examples/Example_Actors/ActorFrameTexture.lua](https://github.com/RhythmLunatic/stepmania/blob/starworlds/Docs/Themerdocs/Examples/Example_Actors/ActorFrameTexture.lua) for more information.
 
