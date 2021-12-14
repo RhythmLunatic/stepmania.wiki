@@ -31,6 +31,7 @@
 * [Note Types](Note-Types)
 * [Thread Variables, aka Var()](Thread-variables,-AKA-Var())
 # Arcade Hardware
+* [PacDrive Mappings](PacDrive-Mappings)
 * [RGB Lights over serial](RGB-Light-Support-over-serial)
 # Engine Help
 [Common engine issues, mistakes, tips, and troubleshooting](Common-engine-issues,-mistakes,-tips,-and-troubleshooting)
