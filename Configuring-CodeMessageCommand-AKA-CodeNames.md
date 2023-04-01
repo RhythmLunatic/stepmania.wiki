@@ -6,11 +6,11 @@ Fun fact: These are called 'CodeSet' internally.
 
 ## Step 1. Add it to metrics.ini
 
-First add a CodeNames section listing all the codes you want. You can also have multiple codes with the same name by using = to set the name.
+First add a CodeNames section listing all the codes you want. You can also have multiple codes with the same name by using = to set the name. Examples for both methods are provided.
 
 Example 1: Regular button codes
 
-In this example the above code is named `GoFullMode` so you must have an entry named `CodeGoFullMode` in metrics.
+In this example the below code is named `GoFullMode`, then the button combination is listed in the metric `CodeGoFullMode`.
 ```ini
 # For Future Reference:
 # @ = Holding
@@ -23,7 +23,7 @@ CodeGoFullMode="DownLeft,UpLeft,Center,UpRight,DownRight,UpRight,Center,UpLeft,D
 
 Example 2: Multiple codes with the same name
 
-This is useful when you want to map menu buttons and pad buttons to the same code. (Note: DownLeft is used here because SM-RIO is mainly for pump, but Left would also work in dance mode)
+This is useful when you want to map menu buttons and pad buttons to the same code. DownLeft is used here because SM-RIO is for pump, but in dance mode `CodeDLeft="Left"` would also work.
 ```ini
 CodeNames="Left,DLeft=Left,Right,DRight=Right,Start,Center=Start,Back"
 CodeLeft="MenuLeft"
@@ -37,7 +37,7 @@ CodeBack="Back"
 
 ## Step 2. Add your handler code
 
-You can put it in any actor you want.
+Add a CodeMessageCommand function. You can put it in any actor you want.
 
 | Parameters | Description | Return Type |
 | ---------- | ----------- | ----------- |
