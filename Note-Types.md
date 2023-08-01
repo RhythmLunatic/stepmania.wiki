@@ -2,21 +2,33 @@ SM-RIO supports all the note types StepMania does plus SF2 visibility and fake a
 
 For regular note syntax, refer to the SM wiki: [Note Types](https://github.com/stepmania/stepmania/wiki/Note-Types)
 
-Advanced note syntax: `{note type|attribute|fake flag|x offset}`.
+Advanced note syntax: `{note type|attribute|fake flag|noteskin override}`.
 
-| Note Type | symbol | comments |
-| --------- | ------ | -------- |
+| Note Types | Key Symbol | Comments |
+| ---------- | ---------- | -------- |
 | Bonus | B | Bonus type. Used for scoring in missions. Has its own appearance determined by the noteskin. Does not add/subtract score, used to check TapNoteScore_HitBonus |
+| P1 Tap Note | X | Used instead of '1' when it's a CO-OP chart. |
+| P1 Hold Head | x | Used instead of '2' when it's a CO-OP chart. |
+| P2 Tap Note | Y | |
+| P2 Hold Head | y | |
+| P3 Tap Note| Z | |
+| P3 Hold Head | z | |
+| P4 Tap Note | 1 | Turns into P4 ONLY when P1, P2, and P3 is present, otherwise it's a regular note. |
+| P4 Hold Head | 2 | Same as P4 tap note |
+| Heart | F | This note does nothing. Uses heart icon ONLY when P1,P2, and P3 is present otherwise it's a fake note. |
+| Sudden | S | Acts like the sudden modifier, but per note. Will suddenly appear halfway up. |
+| Vanish | V | Acts like the hidden modifier, but per note. Will disappear halfway up. |
+| Hidden | H | This note cannot be seen. |
 
 | Note Attributes | Key symbol | Comments |
 | --------------- | ---------- | -------- |
 | Normal | n | This note does not have an attribute. |
-| Vanish | v | Like the Hidden modifier, this note disappears halfway through. |
-| Sudden | s | Like the Sudden modifier, this note appears halfway through. |
-| Hidden | h | Like the Stealth modifier, this note does not appear. |
+| Vanish | v | see above |
+| Sudden | s | see above |
+| Hidden | h | see above |
 
-fake flag: if 1, this note is a fake note. If 0, this note is judged normally.
+fake: if 1, this note is a fake note. If 0, this note is judged normally.
 
-~~unused flag: Currently reserved. Never used in StepF2, if implemented it would probably be used for bonus note subtypes such as x2, x4, x6, x8, arrow notes, number notes in pump. There are currently no plans to implement such a flag in StepF2 and as far as I know the flag does nothing.~~
+noteskin override: This is never used in StepF2 because SF2 will always save it as X/Y/Z/1. In SM-RIO, you can use it to override your noteskin.
 
-x offset: unsigned char from -127 to 127, this attribute can be used to adjust the x position of a note. (Used for the musWave game)
+For example, `#NOTESKINS:rio-p1,rio-p2` in the .ssc will load pink and blue noteskins. Then you can change them per-note in the editor.
