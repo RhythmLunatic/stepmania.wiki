@@ -2,7 +2,7 @@ SM-RIO supports all the note types StepMania does plus SF2 visibility and fake a
 
 For regular note syntax, refer to the SM wiki: [Note Types](https://github.com/stepmania/stepmania/wiki/Note-Types)
 
-Advanced note syntax: `{note type|attribute|fake flag|noteskin override}`.
+Advanced note syntax: `{note type|appearance|fake flag|noteskin override}`.
 
 | Note Types | Key Symbol | Comments |
 | ---------- | ---------- | -------- |
@@ -15,7 +15,10 @@ Advanced note syntax: `{note type|attribute|fake flag|noteskin override}`.
 | P3 Hold Head | z | |
 | P4 Tap Note | 1 | Turns into P4 ONLY when P1, P2, and P3 is present, otherwise it's a regular note. |
 | P4 Hold Head | 2 | Same as P4 tap note |
-| Heart | F | This note does nothing. Uses heart icon ONLY when P1,P2, and P3 is present otherwise it's a fake note. |
+| Hold/Roll End | 3 | You can let go of the hold when the end crosses the judgment row. |
+| Roll Head | 4 | Tap the roll note when it crosses the judgment row, then hit repeatedly until the end. |
+| Hold Head + Hidden | 6 | This hold note cannot be seen. |
+| Fake | F | This note does nothing. Uses heart icon ONLY when P1,P2, and P3 is present otherwise it's a fake note. |
 | Sudden | S | Acts like the sudden modifier, but per note. Will suddenly appear halfway up. |
 | Vanish | V | Acts like the hidden modifier, but per note. Will disappear halfway up. |
 | Hidden | H | This note cannot be seen. |
