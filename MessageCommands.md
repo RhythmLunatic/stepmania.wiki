@@ -258,8 +258,9 @@ Triggered when a selection on a SelectMultiple row is changed.
 | ChoiceInRow | ???? | int |
 | Selected | If the current selection was just selected or deselected. | boolean |
 
-## ScreenGameplay
+# Gameplay Related (ScreenGameplay)
 
+## Player.cpp
 ### LifeChanged
 
 Activated whenever a player's life changes.
@@ -363,9 +364,29 @@ Broadcast at the same time as Step but without the parameters. Kept for backward
 | Parameters | Description |
 | ---------- | ----------- |
 | PlayerNumber | Either PLAYER_1 or PLAYER_2 |
-### DoneLoadingNextSong
 
+## Gameplay.cpp
+
+### BeatCrossed
+### NoteCrossed & NoteWillCross
+| Parameters | Description |
+| ---------- | ----------- |
+| PlayerNumber | Either PLAYER_1 or PLAYER_2 or nil. This is only present if the current game mode has separate styles for P1 and P2, since there would be no reason to check otherwise. |
+| ButtonName | ? |
+| NumMessagesFromCrossed | ? |
+### NoteCrossedJump
+
+## Gameplay.cpp (Course Mode)
+
+### BeforeLoadingNextCourseSong
+### DoneLoadingNextSong
 Unknown, might be triggered during course mode
+### ChangeCourseSongIn
+### ChangeCourseSongOut
+
+
+
+
 
 ## ScreenNameEntryTraditional
 
